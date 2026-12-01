@@ -16,14 +16,14 @@ catalog:
   # Runtime dependencies of published packages take ranges, so apps can share
   # one copy and get fixes without waiting for a Péage release.
   asn1js: ^3.1.0
-  cbor2: ^2.4.0
+  cbor2: ^2.4.2
   '@types/node': ^24.19.2
   typescript: 7.0.2
   oxlint: ^1
   oxlint-tsgolint: ^7.0
-  oxfmt: ^0.73
+  oxfmt: ^0.79
   vite: ^8
-  vitest: ^5.0.5
+  vitest: ^5.1.0
   '@peculiar/asn1-android': 2.11.0
   '@peculiar/asn1-schema': 2.11.0
   '@peculiar/asn1-x509': 2.11.0
@@ -33,24 +33,24 @@ catalog:
   react-native: ^0.88
   supertest: ^7
   '@types/supertest': ^7
-  hermes-compiler: 260318099.0.4
+  hermes-compiler: 260318099.0.8
   ioredis: ^6.0.0
-  redis: ^6.3.0
-  tsdown: 0.23.1
+  redis: ^6.3.1
+  tsdown: 0.23.7
   '@changesets/cli': 3.0.3
   publint: 0.3.25
   '@arethetypeswrong/core': 0.18.5
-  react-native-safe-area-context: ^5.10.1
-  '@babel/core': ^7.29.7
-  '@babel/runtime': ^7.29.10
+  react-native-safe-area-context: ^5.11.1
+  '@babel/core': ^7.29.13
+  '@babel/runtime': ^7.29.14
   '@react-native-community/cli': 20.2.0
   '@react-native-community/cli-platform-android': 20.2.0
   '@react-native-community/cli-platform-ios': 20.2.0
-  '@react-native/babel-preset': 0.88.0
-  '@react-native/codegen': 0.88.0
-  '@react-native/gradle-plugin': 0.88.0
-  '@react-native/metro-config': 0.88.0
-  '@react-native/typescript-config': 0.88.0
+  '@react-native/babel-preset': 0.88.1
+  '@react-native/codegen': 0.88.1
+  '@react-native/gradle-plugin': 0.88.1
+  '@react-native/metro-config': 0.88.1
+  '@react-native/typescript-config': 0.88.1
   '@types/react': ^19
 overrides:
   # Babel, which react-native's Metro toolchain pulls in, asks for semver ^6;
