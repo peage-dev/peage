@@ -137,6 +137,7 @@ public final class PeageAttestImpl: NSObject {
   private static func errorCode(for error: Error, fallback: String) -> String {
     guard let appAttestError = error as? DCError else { return fallback }
     switch appAttestError.code {
+    case .unknownSystemFailure: return "E_UNKNOWN_SYSTEM_FAILURE"
     case .invalidKey: return "E_INVALID_KEY"
     case .featureUnsupported: return "E_UNSUPPORTED"
     case .serverUnavailable: return "E_SERVER_UNAVAILABLE"

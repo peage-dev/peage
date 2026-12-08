@@ -126,9 +126,14 @@ async function expectClientError(promise: Promise<unknown>, code: string) {
   )
 }
 
-/** What iOS reports when asked to sign with a keyId whose key is gone after a reinstall. */
-function invalidInputError(): Error {
-  return Object.assign(new Error('Invalid parameters'), { code: 'E_INVALID_INPUT' })
+/**
+ * What App Attest reports when asked to sign with a keyId whose key is gone, e.g. after a
+ * reinstall: `E_INVALID_INPUT`, or `E_UNKNOWN_SYSTEM_FAILURE` as seen for an iPad app on a Mac.
+ */
+const STALE_KEY_ID_CODES = ['E_INVALID_INPUT', 'E_UNKNOWN_SYSTEM_FAILURE']
+
+function nativeError(code: string): Error {
+  return Object.assign(new Error('native failure'), { code })
 }
 
 function nativeFailingFirstAttestation(code: string) {
@@ -791,11 +796,35 @@ describe('signing', () => {
     expect(headers?.get(HTTP_HEADER_ASSERTION)).toBe('FRESH_ASSERTION')
   })
 
-  it('registers once and signs when a reinstall left the stored keyId without its key', async () => {
+  it.each(STALE_KEY_ID_CODES)(
+    'registers once and signs when a reinstall left the stored keyId without its key (%s)',
+    async (code) => {
+      const native = stubNative({
+        async generateAssertion(keyId) {
+          if (keyId === 'PREVIOUS_INSTALL_KEY_ID') {
+            throw nativeError(code)
+          }
+          return 'FRESH_ASSERTION'
+        },
+      })
+      await native.markAttested('PREVIOUS_INSTALL_KEY_ID', BASE_URL)
+      const calls: Call[] = []
+      const peage = createClient(native, recordingFetch(calls))
+
+      await peage.fetch('/x')
+
+      expect(calls.filter(({ url }) => url.endsWith('/peage/challenge'))).toHaveLength(1)
+      const headers = callTo(calls, '/x')?.headers
+      expect(headers?.get(HTTP_HEADER_KEY_ID)).toBe('GENERATED_KEY_ID')
+      expect(headers?.get(HTTP_HEADER_ASSERTION)).toBe('FRESH_ASSERTION')
+    },
+  )
+
+  it('registers once when concurrent requests find the stored keyId without its key', async () => {
     const native = stubNative({
       async generateAssertion(keyId) {
         if (keyId === 'PREVIOUS_INSTALL_KEY_ID') {
-          throw invalidInputError()
+          throw nativeError('E_UNKNOWN_SYSTEM_FAILURE')
         }
         return 'FRESH_ASSERTION'
       },
@@ -803,42 +832,50 @@ describe('signing', () => {
     await native.markAttested('PREVIOUS_INSTALL_KEY_ID', BASE_URL)
     const calls: Call[] = []
     const peage = createClient(native, recordingFetch(calls))
+    const paths = ['/a', '/b', '/c', '/d', '/e', '/f', '/g', '/h']
 
-    await peage.fetch('/x')
+    await Promise.all(paths.map((path) => peage.fetch(path)))
 
     expect(calls.filter(({ url }) => url.endsWith('/peage/challenge'))).toHaveLength(1)
-    const headers = callTo(calls, '/x')?.headers
-    expect(headers?.get(HTTP_HEADER_KEY_ID)).toBe('GENERATED_KEY_ID')
-    expect(headers?.get(HTTP_HEADER_ASSERTION)).toBe('FRESH_ASSERTION')
+    expect(calls.filter(({ url }) => url.endsWith('/peage/solve'))).toHaveLength(1)
+    expect(
+      paths.map((path) => callTo(calls, path)?.headers.get(HTTP_HEADER_ASSERTION)),
+    ).toStrictEqual(paths.map(() => 'FRESH_ASSERTION'))
   })
 
-  it('reports invalid input on a key registered since launch without registering again', async () => {
-    const generateKey = vi.fn(async () => 'GENERATED_KEY_ID')
-    const generateAssertion = vi.fn(async () => {
-      throw invalidInputError()
-    })
-    const peage = createClient(stubNative({ generateKey, generateAssertion }), recordingFetch([]))
+  it.each(STALE_KEY_ID_CODES)(
+    'reports %s on a key registered since launch without registering again',
+    async (code) => {
+      const generateKey = vi.fn(async () => 'GENERATED_KEY_ID')
+      const generateAssertion = vi.fn(async () => {
+        throw nativeError(code)
+      })
+      const peage = createClient(stubNative({ generateKey, generateAssertion }), recordingFetch([]))
 
-    await expectClientError(peage.fetch('/x'), 'NATIVE')
+      await expectClientError(peage.fetch('/x'), 'NATIVE')
 
-    expect(generateKey).toHaveBeenCalledTimes(1)
-    expect(generateAssertion).toHaveBeenCalledTimes(1)
-  })
+      expect(generateKey).toHaveBeenCalledTimes(1)
+      expect(generateAssertion).toHaveBeenCalledTimes(1)
+    },
+  )
 
-  it('registers only once when the replacement key also reports invalid input', async () => {
-    const generateKey = vi.fn(async () => 'GENERATED_KEY_ID')
-    const generateAssertion = vi.fn(async () => {
-      throw invalidInputError()
-    })
-    const native = stubNative({ generateKey, generateAssertion })
-    await native.markAttested('PREVIOUS_INSTALL_KEY_ID', BASE_URL)
-    const peage = createClient(native, recordingFetch([]))
+  it.each(STALE_KEY_ID_CODES)(
+    'registers only once when the replacement key also reports %s',
+    async (code) => {
+      const generateKey = vi.fn(async () => 'GENERATED_KEY_ID')
+      const generateAssertion = vi.fn(async () => {
+        throw nativeError(code)
+      })
+      const native = stubNative({ generateKey, generateAssertion })
+      await native.markAttested('PREVIOUS_INSTALL_KEY_ID', BASE_URL)
+      const peage = createClient(native, recordingFetch([]))
 
-    await expectClientError(peage.fetch('/x'), 'NATIVE')
+      await expectClientError(peage.fetch('/x'), 'NATIVE')
 
-    expect(generateKey).toHaveBeenCalledTimes(1)
-    expect(generateAssertion).toHaveBeenCalledTimes(2)
-  })
+      expect(generateKey).toHaveBeenCalledTimes(1)
+      expect(generateAssertion).toHaveBeenCalledTimes(2)
+    },
+  )
 
   it('still signs after the clearKey workaround for invalid input', async () => {
     let assertionCalls = 0
@@ -846,7 +883,7 @@ describe('signing', () => {
       async generateAssertion() {
         assertionCalls += 1
         if (assertionCalls === 1) {
-          throw invalidInputError()
+          throw nativeError('E_INVALID_INPUT')
         }
         return 'FRESH_ASSERTION'
       },
@@ -1511,7 +1548,9 @@ function oneAssertionAtATimeNative() {
       assertionConcurrency.max = Math.max(assertionConcurrency.max, assertionConcurrency.current)
       try {
         if (assertionConcurrency.current > 1) {
-          throw Object.assign(new Error('unknownSystemFailure'), { code: 'E_ASSERT' })
+          throw Object.assign(new Error('unknownSystemFailure'), {
+            code: 'E_UNKNOWN_SYSTEM_FAILURE',
+          })
         }
         await new Promise((resolve) => setTimeout(resolve, 5))
         return 'ASSERTION'
