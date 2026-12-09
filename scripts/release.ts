@@ -32,20 +32,30 @@ function output(command: string, args: string[]): string {
   }).trim()
 }
 
-/** `gh` on the Péage repository. */
 function gh(args: string[]): string {
   return output('gh', [...args, '--repo', REPOSITORY])
 }
 
-/** Fails unless the run succeeds; returns at once for a finished run. */
+function waitUntil(isReady: () => boolean): void {
+  while (!isReady()) {
+    run('sleep', ['2'])
+  }
+}
+
 function watchRun(runId: string): void {
   run('gh', ['run', 'watch', runId, '--repo', REPOSITORY, '--exit-status', '--compact'])
+}
+
+function isRunServed(runId: string): boolean {
+  const runUrl = `repos/${REPOSITORY}/actions/runs/${runId}`
+  return spawnSync('gh', ['api', runUrl, '--silent']).status === 0
 }
 
 function dispatch(workflow: string, tag: string): string {
   const dispatched = gh(['workflow', 'run', workflow, '--ref', tag])
   const runId = RUN_URL.exec(dispatched)?.[1]
   assertFound(runId, `gh did not print the ${workflow} run URL`)
+  waitUntil(() => isRunServed(runId))
   return runId
 }
 
@@ -66,7 +76,6 @@ function versionAt(commit: string): string {
   return packageJson.version
 }
 
-/** Creates the tag on GitHub, or checks it's already on the commit. */
 function tagCommit(tag: string, commit: string): void {
   const ref = `repos/${REPOSITORY}/git/ref/tags/${tag}`
   const existing = spawnSync('gh', ['api', ref, '--jq', '.object.sha'], { encoding: 'utf8' })
@@ -82,17 +91,30 @@ function isOnNpm(name: string, version: string): boolean {
   return spawnSync('npm', ['view', `${name}@${version}`, 'version', '--prefer-online']).status === 0
 }
 
+function hasProvenance(name: string, version: string): boolean {
+  const url = `https://registry.npmjs.org/-/npm/v1/attestations/${name.replace('/', '%2f')}@${version}`
+  return spawnSync('curl', ['--fail', '--silent', '--output', '/dev/null', url]).status === 0
+}
+
 /**
  * npm stages a version only once, so once release.yml succeeded on the commit, everything staged
  * at its version came from that commit.
  */
 function wasStagedFrom(commit: string): boolean {
-  const filters = ['--workflow', 'release.yml', '--commit', commit, '--status', 'success']
-  const projection = ['--limit', '1', '--json', 'databaseId', '--jq', 'length']
-  return gh(['run', 'list', ...filters, ...projection]) === '1'
+  const filters = ['--workflow', 'release.yml', '--commit', commit]
+  const succeeded = 'any(.[]; .conclusion == "success")'
+  return gh(['run', 'list', ...filters, '--json', 'conclusion', '--jq', succeeded]) === 'true'
 }
 
-/** Refuses other staged `@peage/*` versions, so it never approves one you didn't release. */
+function watchUnfinishedReleaseRuns(commit: string): void {
+  const filters = ['--workflow', 'release.yml', '--commit', commit]
+  const unfinished = '.[] | select(.status != "completed") | .databaseId'
+  const runIds = gh(['run', 'list', ...filters, '--json', 'databaseId,status', '--jq', unfinished])
+  for (const runId of runIds.split('\n').filter((line) => line !== '')) {
+    watchRun(runId)
+  }
+}
+
 function stagedVersionsOf(version: string): StagedVersion[] {
   const staged: unknown = JSON.parse(output('npm', ['stage', 'list', '--json']))
   assertValidStagedVersions(staged)
@@ -101,7 +123,6 @@ function stagedVersionsOf(version: string): StagedVersion[] {
   return ours
 }
 
-/** False while npm's automated review of the version runs; npm has no way to ask about it. */
 function approve({ id, packageName, version }: StagedVersion, otpReference: string): boolean {
   const result = spawnSync('npm', ['stage', 'approve', id], {
     encoding: 'utf8',
@@ -122,6 +143,7 @@ function stageAndApprove(
   unpublished: string[],
   otpReference: string,
 ): void {
+  watchUnfinishedReleaseRuns(commit)
   if (!wasStagedFrom(commit)) {
     assertNothingStaged(stagedVersionsOf(version), commit)
     watchRun(dispatch('release.yml', tag))
@@ -141,7 +163,6 @@ function stageAndApprove(
   }
 }
 
-/** Releases the checked-out commit, which must be on main and have passed CI, from its version tag. */
 function main(): void {
   const otpReference = process.env.NPM_OTP_REFERENCE
   assertFound(
@@ -166,10 +187,12 @@ function main(): void {
       run('npm', ['logout'])
     }
   }
+  for (const name of PACKAGES) {
+    waitUntil(() => hasProvenance(name, version))
+  }
   watchRun(dispatch('github-releases.yml', tag))
 }
 
-/** Errors are for the maintainer running it, so only their message is printed. */
 try {
   main()
 } catch (error) {
