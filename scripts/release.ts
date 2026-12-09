@@ -92,7 +92,7 @@ function isOnNpm(name: string, version: string): boolean {
 }
 
 function hasProvenance(name: string, version: string): boolean {
-  const url = `https://registry.npmjs.org/-/npm/v1/attestations/${name.replace('/', '%2f')}@${version}`
+  const url = `https://registry.npmjs.org/-/npm/v1/attestations/${encodeURIComponent(name)}@${version}`
   return spawnSync('curl', ['--fail', '--silent', '--output', '/dev/null', url]).status === 0
 }
 
