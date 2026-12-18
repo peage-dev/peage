@@ -34,6 +34,10 @@ function isCancellation(error: unknown): boolean {
   return error instanceof Error && (error.name === 'AbortError' || error.name === 'TimeoutError')
 }
 
+function isStaleKeyIdCode(code: unknown): boolean {
+  return code === 'E_INVALID_INPUT' || code === 'E_UNKNOWN_SYSTEM_FAILURE'
+}
+
 function isUnknownKeyResponse(response: Response): boolean {
   return authenticateErrorOf(response) === 'unknown_key'
 }
@@ -91,14 +95,13 @@ export function createPeageClientWithNative(
   })
 
   /**
-   * The OS no longer has the key. iOS reports a stored keyId whose key went with a previous
-   * installation or device as invalid input rather than an invalid key.
+   * The OS no longer has the key. App Attest can report a stored keyId whose key went with a
+   * previous installation or device as invalid input, or as an unknown system failure (seen for an
+   * iPad app on a Mac), rather than an invalid key.
    */
   function isLostKey(error: unknown, keyId: string): boolean {
     const code = nativeErrorCode(error)
-    return (
-      code === 'E_INVALID_KEY' || (code === 'E_INVALID_INPUT' && !wasRegisteredSinceLaunch(keyId))
-    )
+    return code === 'E_INVALID_KEY' || (isStaleKeyIdCode(code) && !wasRegisteredSinceLaunch(keyId))
   }
 
   async function sign(request: RequestToSend): Promise<SignedRequestHeaders> {
