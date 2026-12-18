@@ -90,7 +90,15 @@ development builds: the client then sends the token instead of registering and
 signing. The server only accepts a token of at least 32 characters, and only
 when every platform you configured accepts development builds
 (`environment: 'development'` for App Attest, `allowUnrecognizedApps` for Play
-Integrity), so a production server can't be set up with one.
+Integrity). That guards against mistakes on iOS, where a development server
+refuses App Store builds. On Android, `allowUnrecognizedApps` still accepts the
+Play Store build, so never set a debug token on a server real users can reach:
+anyone who has a development build can read the token and call every protected
+route.
+
+Keys registered under a development setting stay valid after the server
+switches to production settings, until they expire. Use a separate store for
+development.
 
 ## Development
 

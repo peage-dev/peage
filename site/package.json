@@ -1,0 +1,22 @@
+{
+  "name": "@peage/site",
+  "private": true,
+  "description": "The peage.dev website.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "catalog:",
+    "marked": "catalog:",
+    "shiki": "catalog:",
+    "vite": "catalog:"
+  }
+}

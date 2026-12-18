@@ -9,6 +9,7 @@ packages:
   - packages/*
   - examples/*
   - tests/*
+  - site
 
 catalogMode: prefer
 
@@ -52,6 +53,9 @@ catalog:
   '@react-native/metro-config': 0.88.1
   '@react-native/typescript-config': 0.88.1
   '@types/react': ^19
+  marked: 18.4.1
+  shiki: 4.6.1
+  '@fontsource-variable/archivo': 5.3.1
 overrides:
   # Babel, which react-native's Metro toolchain pulls in, asks for semver ^6;
   # semver@6.3.1 lost provenance vs. earlier versions and trips the

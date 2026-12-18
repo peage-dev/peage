@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--include: partials/head.html-->
+    <title>Péage: check that API requests come from your app</title>
+    <meta
+      name="description"
+      content="TypeScript libraries that check requests to your API come from your iOS or Android app, using Apple's App Attest and Google's Play Integrity."
+    />
+    <meta property="og:title" content="Péage" />
+    <meta
+      property="og:description"
+      content="Check that requests to your API come from your iOS or Android app."
+    />
+    <link rel="canonical" href="https://peage.dev/" />
+  </head>
+  <body>
+    <!--include: partials/header.html-->
+    <main>
+      <section class="hero">
+        <div class="hero-text">
+          <p class="notice"><strong>0.x</strong> APIs may change between minor versions.</p>
+          <h1>Keep scrapers out of your API</h1>
+          <p class="lead">
+            Péage is a set of TypeScript libraries that check requests to your API come from your
+            iOS or Android app, using Apple's App Attest and Google's Play Integrity. A React Native
+            client signs the requests and an Express middleware verifies them.
+          </p>
+          <!--markdown: content/install.md-->
+          <p class="hero-links">
+            <a class="button" href="#example">See the example</a>
+            <a href="/protocol/">Read the protocol</a>
+          </p>
+        </div>
+
+        <figure
+          class="toll"
+          aria-label="Requests from your iOS and Android apps pass. Anything else is refused."
+        >
+          <div class="toll-gantry">
+            <img src="/signal-led-verified.svg" alt="Verified" width="64" height="64" />
+            <img src="/signal-led-verified.svg" alt="Verified" width="64" height="64" />
+            <img src="/signal-led-rejected.svg" alt="Rejected" width="64" height="64" />
+          </div>
+          <ol class="toll-lanes">
+            <li>
+              <span class="lane-verdict lane-verdict-verified">200 OK</span>
+              <span class="lane-request">
+                <code>GET /api/hello</code>
+                <small>Signed by an App Attest key</small>
+              </span>
+              <span class="lane-source">Your iOS app</span>
+            </li>
+            <li>
+              <span class="lane-verdict lane-verdict-verified">200 OK</span>
+              <span class="lane-request">
+                <code>GET /api/hello</code>
+                <small>Signed by a Keystore key</small>
+              </span>
+              <span class="lane-source">Your Android app</span>
+            </li>
+            <li class="lane-closed">
+              <span class="lane-verdict lane-verdict-rejected">401</span>
+              <span class="lane-request">
+                <code>GET /api/hello</code>
+                <small>No valid signature</small>
+              </span>
+              <span class="lane-source">Anything else</span>
+            </li>
+          </ol>
+        </figure>
+      </section>
+
+      <section class="band" aria-labelledby="how-it-works">
+        <h2 id="how-it-works">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Register</h3>
+            <p>
+              The first time the app calls <code>fetch</code>, the client creates a key on the
+              device and asks Apple or Google to attest it. The server checks the attestation and
+              stores the public key.
+            </p>
+          </li>
+          <li>
+            <h3>Sign</h3>
+            <p>
+              From now on, the client signs every request with that key. The key's ID and the
+              signature are sent in the <code>X-Peage-KeyId</code> and
+              <code>X-Peage-Assertion</code> headers.
+            </p>
+          </li>
+          <li>
+            <h3>Verify</h3>
+            <p>
+              <code>peage.protect</code> checks the signature against the stored key before your
+              route runs, and answers <code>401</code> if the signature is wrong.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="band" aria-labelledby="example">
+        <h2 id="example">Example</h2>
+        <div class="example">
+          <div>
+            <h3>Server</h3>
+            <!--markdown: content/example-server.md-->
+          </div>
+          <div>
+            <h3>Client</h3>
+            <!--markdown: content/example-client.md-->
+            <p>
+              The first time the app calls <code>fetch</code>, the client registers the device's key
+              through two endpoints, <code>/peage/challenge</code> and <code>/peage/solve</code>,
+              which <code>peage.router</code> serves.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="packages">
+        <h2 id="packages">Packages</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <a href="https://www.npmjs.com/package/@peage/express"
+                    ><code>@peage/express</code></a
+                  >
+                </th>
+                <td>
+                  Express middleware with the registration endpoints and <code>protect</code> for
+                  your routes.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://www.npmjs.com/package/@peage/core"><code>@peage/core</code></a>
+                </th>
+                <td>The verifiers behind it, for writing other server adapters.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://www.npmjs.com/package/@peage/react-native"
+                    ><code>@peage/react-native</code></a
+                  >
+                </th>
+                <td>
+                  The client. It registers the device's key and signs requests through
+                  <code>fetch</code>.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://www.npmjs.com/package/@peage/store-redis"
+                    ><code>@peage/store-redis</code></a
+                  >
+                </th>
+                <td>Stores challenges and registered keys in Redis.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://www.npmjs.com/package/@peage/store-memory"
+                    ><code>@peage/store-memory</code></a
+                  >
+                </th>
+                <td>An in-memory store for tests and local development.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://www.npmjs.com/package/@peage/protocol"
+                    ><code>@peage/protocol</code></a
+                  >
+                </th>
+                <td>Constants and encodings shared by the client and the server.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          The server packages need Node.js 22.12 or later. The client needs React Native 0.76 or
+          later with the New Architecture.
+        </p>
+      </section>
+    </main>
+    <!--include: partials/footer.html-->
+  </body>
+</html>
