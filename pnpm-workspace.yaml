@@ -22,7 +22,7 @@ catalog:
   typescript: 7.0.2
   oxlint: ^1
   oxlint-tsgolint: ^7.0
-  oxfmt: ^0.80
+  oxfmt: ^0.82
   vite: ^8
   vitest: ^5.1.1
   '@peculiar/asn1-android': 2.11.0
@@ -34,24 +34,24 @@ catalog:
   react-native: ^0.88
   supertest: ^7
   '@types/supertest': ^7
-  hermes-compiler: 260318099.0.8
-  ioredis: ^6.1.0
+  hermes-compiler: 260318099.0.9
+  ioredis: ^6.1.1
   redis: ^6.4.0
-  tsdown: 0.23.7
-  '@changesets/cli': 3.0.3
+  tsdown: 0.23.9
+  '@changesets/cli': 3.1.0
   publint: 0.3.25
   '@arethetypeswrong/core': 0.18.5
   react-native-safe-area-context: ^5.11.1
-  '@babel/core': ^7.29.13
-  '@babel/runtime': ^7.29.15
+  '@babel/core': ^7.29.17
+  '@babel/runtime': ^7.29.17
   '@react-native-community/cli': 20.2.0
   '@react-native-community/cli-platform-android': 20.2.0
   '@react-native-community/cli-platform-ios': 20.2.0
-  '@react-native/babel-preset': 0.88.1
-  '@react-native/codegen': 0.88.1
-  '@react-native/gradle-plugin': 0.88.1
-  '@react-native/metro-config': 0.88.1
-  '@react-native/typescript-config': 0.88.1
+  '@react-native/babel-preset': 0.88.2
+  '@react-native/codegen': 0.88.2
+  '@react-native/gradle-plugin': 0.88.2
+  '@react-native/metro-config': 0.88.2
+  '@react-native/typescript-config': 0.88.2
   '@types/react': ^19
   marked: 18.4.1
   shiki: 4.6.1
