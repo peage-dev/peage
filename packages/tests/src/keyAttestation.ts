@@ -36,6 +36,7 @@ import {
 
 import type {
   KeyAttestationChainParams,
+  KeyAttestationExtensionParams,
   KeyAttestationTestRoot,
   KeyDescriptionParams,
 } from './types.ts'
@@ -50,6 +51,7 @@ const KEY_ALGORITHM_EC = 3
 const EC_CURVE_P256 = 1
 const KEY_ORIGIN_GENERATED = 0
 const SERIAL_NUMBER = '2.5.4.5'
+const LEAF_NAME = 'Android Keystore Key'
 const ROOT_NAME = 'Péage Test Attestation Root'
 const INTERMEDIATE_NAME = 'Péage Test Attestation Intermediate'
 const OTHER_INTERMEDIATE_NAME = 'Péage Test Other Intermediate'
@@ -278,7 +280,7 @@ export function issueKeyAttestationChain(params: KeyAttestationChainParams): str
     ? nameOf(COMMON_NAME, OTHER_INTERMEDIATE_NAME)
     : intermediateName
   const leaf = issueCertificate({
-    subject: nameOf(COMMON_NAME, 'Android Keystore Key'),
+    subject: nameOf(COMMON_NAME, LEAF_NAME),
     publicKey: params.publicKey,
     issuer: { name: leafIssuerName, privateKey: intermediateKeys.privateKey },
     isAuthority: params.leafIsAuthority ?? false,
@@ -288,6 +290,18 @@ export function issueKeyAttestationChain(params: KeyAttestationChainParams): str
   return [leaf, intermediate, params.root.certificate].map((certificate) =>
     certificate.raw.toString('base64'),
   )
+}
+
+/** The chain with a new leaf that its previous leaf's key signed, as an attacker could. */
+export function extendKeyAttestationChain(params: KeyAttestationExtensionParams): string[] {
+  const leaf = issueCertificate({
+    subject: nameOf(COMMON_NAME, LEAF_NAME),
+    publicKey: params.publicKey,
+    issuer: { name: nameOf(COMMON_NAME, LEAF_NAME), privateKey: params.previousLeafKey },
+    isAuthority: false,
+    extensions: [keyDescriptionExtensionOf(params.keyDescription)],
+  })
+  return [leaf.raw.toString('base64'), ...params.chain]
 }
 
 export { SecurityLevel, VerifiedBootState } from '@peculiar/asn1-android'

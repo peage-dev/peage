@@ -13,6 +13,7 @@ import {
   createPlayIntegrityKeys,
   encryptPlayIntegrityVerdict,
   expiredCopyOf,
+  extendKeyAttestationChain,
   flipLastByte,
   IOS_27_ATTESTATION,
   IOS_27_DEVICE,
@@ -33,7 +34,7 @@ import {
   VerifiedBootState,
 } from '@peage/tests'
 import { decode, encode } from 'cbor2'
-import { type KeyObject, X509Certificate } from 'node:crypto'
+import { generateKeyPairSync, type KeyObject, X509Certificate } from 'node:crypto'
 
 import type { HttpVector, HttpVectorFile, VectorServer } from './types.ts'
 
@@ -379,20 +380,28 @@ function androidFixtures() {
   const root = createKeyAttestationRoot()
   const otherRoot = createKeyAttestationRoot()
   const deviceKey = newDeviceKey()
-  const revokedChain = chainOf({})
+  const attested = { attestationChallenge: sha256(CHALLENGE), packageName: PACKAGE_NAME }
+
+  /** A chain for `deviceKey` whose leaf was signed by the attested key of another chain. */
+  function extendedChainOf(
+    params: Omit<KeyAttestationChainParams, 'root' | 'publicKey' | 'keyDescription'>,
+    keyDescription: KeyDescriptionParams | null = attested,
+  ): string[] {
+    const { publicKey, privateKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' })
+    return extendKeyAttestationChain({
+      chain: issueKeyAttestationChain({ root, publicKey, keyDescription, ...params }),
+      previousLeafKey: privateKey,
+      publicKey: deviceKey,
+      keyDescription: attested,
+    })
+  }
 
   function chainOf(overrides: AndroidOverrides): string[] {
     const chain = issueKeyAttestationChain({
       root,
       publicKey: deviceKey,
       keyDescription:
-        overrides.keyDescription === null
-          ? null
-          : {
-              attestationChallenge: sha256(CHALLENGE),
-              packageName: PACKAGE_NAME,
-              ...overrides.keyDescription,
-            },
+        overrides.keyDescription === null ? null : { ...attested, ...overrides.keyDescription },
       ...overrides.chain,
     })
     return overrides.editChain?.(chain) ?? chain
@@ -432,7 +441,19 @@ function androidFixtures() {
     }
   }
 
-  return { keys, root, otherRoot, deviceKey, revokedChain, chainOf, tokenOf, solveOf }
+  const revokedChain = chainOf({})
+
+  return {
+    keys,
+    root,
+    otherRoot,
+    deviceKey,
+    revokedChain,
+    extendedChainOf,
+    chainOf,
+    tokenOf,
+    solveOf,
+  }
 }
 
 function replaceTokenPart(index: number, value: Uint8Array): (parts: string[]) => string[] {
@@ -600,6 +621,9 @@ function acceptedAndroidCases(fixtures: AndroidFixtures): RegistrationCase[] {
     accepted('an expired factory-provisioned intermediate', {
       chain: { intermediate: { factoryProvisioned: true, expired: true } },
     }),
+    accepted('an attestation certificate that is not a CA, as on the Pixel 2', {
+      chain: { intermediate: { factoryProvisioned: true, isAuthority: false } },
+    }),
     accepted('an expired copy of the trusted root', {
       editChain: (chain) => [...chain.slice(0, -1), expiredCopyOf(root).raw.toString('base64')],
     }),
@@ -659,11 +683,20 @@ function refusedAndroidCases(fixtures: AndroidFixtures): RegistrationCase[] {
       { chain: { leafNamesAnotherIssuer: true } },
     ),
     refused(
-      'an intermediate that is not a CA',
+      'a certificate that is not a CA, above the one that issued the leaf',
       'Certificate is issued by a certificate that is not',
       {
-        chain: { intermediate: { isAuthority: false } },
+        editChain: () =>
+          fixtures.extendedChainOf(
+            { intermediate: { isAuthority: false }, leafIsAuthority: true },
+            null,
+          ),
       },
+    ),
+    refused(
+      'a leaf issued with the attested key of a genuine device',
+      'Key attestation chain has a key description',
+      { editChain: () => fixtures.extendedChainOf({}) },
     ),
     refused('a leaf that is a CA', 'Leaf certificate must not be a CA', {
       chain: { leafIsAuthority: true },

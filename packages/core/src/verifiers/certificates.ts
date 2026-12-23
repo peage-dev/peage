@@ -9,9 +9,12 @@ import { ASN1_TAG_CLASS_CONTEXT, CERTIFICATE_EXTENSIONS_TAG } from './constants.
 type CertificateExtension = { id: string; value: Uint8Array }
 
 /** Leaf first, trusted root last. */
-export function verifyCertificateSignatures(certificates: X509Certificate[]): X509Certificate {
-  const [leaf, ...issuers] = certificates
-  if (leaf === undefined || issuers.length === 0) {
+export function verifyCertificateSignatures(
+  certificates: X509Certificate[],
+  assertLeafIssuedBy = assertIssuedBy,
+): X509Certificate {
+  const [leaf, leafIssuer, ...issuers] = certificates
+  if (leaf === undefined || leafIssuer === undefined) {
     throw new Error(
       'Certificate chain must contain at least a leaf and an intermediate certificate',
     )
@@ -20,7 +23,8 @@ export function verifyCertificateSignatures(certificates: X509Certificate[]): X5
     throw new Error('Leaf certificate must not be a CA')
   }
 
-  let certificate = leaf
+  assertLeafIssuedBy(leaf, leafIssuer)
+  let certificate = leafIssuer
   for (const issuer of issuers) {
     assertIssuedBy(certificate, issuer)
     certificate = issuer

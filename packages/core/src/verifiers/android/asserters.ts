@@ -32,6 +32,19 @@ export function assertRootOnlyLast(chain: X509Certificate[], trustedRoot: X509Ce
   }
 }
 
+/**
+ * `checkIssued` can't be used here: like `ca`, it refuses the attestation
+ * certificate of phones such as the Pixel 2, which isn't marked as an issuer.
+ */
+export function assertIssuedByAttestationCertificate(
+  leaf: X509Certificate,
+  issuer: X509Certificate,
+): void {
+  if (leaf.issuer !== issuer.subject || !leaf.verify(issuer.publicKey)) {
+    throw new Error('Certificate is not signed by the next certificate in the chain')
+  }
+}
+
 export function assertSerialNumberPositive(serialNumber: string): void {
   if (serialNumber.startsWith('-')) {
     throw new Error('Key attestation certificate has a negative serial number')

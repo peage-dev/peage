@@ -66,6 +66,13 @@ export type KeyAttestationChainParams = {
   leafNamesAnotherIssuer?: boolean
 }
 
+export type KeyAttestationExtensionParams = {
+  chain: string[]
+  previousLeafKey: KeyObject
+  publicKey: KeyObject
+  keyDescription: KeyDescriptionParams
+}
+
 /** Stand-ins for the Play Console keys, plus Google's signing key. */
 export type PlayIntegrityTestKeys = {
   /** Base64 AES-256 key, as downloaded from Play Console. */

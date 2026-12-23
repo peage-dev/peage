@@ -5,7 +5,11 @@ import type { AttestationApplicationId, KeyDescription } from './types.ts'
 import { assertNotExpired, assertValidityStarted } from '../asserters.ts'
 import { bytesEqual, sha256 } from '../bytes.ts'
 import { getCertificateExtension, verifyCertificateSignatures } from '../certificates.ts'
-import { assertHardwareBacked, assertRootOnlyLast } from './asserters.ts'
+import {
+  assertHardwareBacked,
+  assertIssuedByAttestationCertificate,
+  assertRootOnlyLast,
+} from './asserters.ts'
 import {
   KEY_ATTESTATION_MAX_CHAIN_LENGTH,
   KEY_DESCRIPTION_OID,
@@ -19,7 +23,11 @@ type ExpectedKeyAttestation = {
   packageName: string
 }
 
-/** Google's rule: only the leaf may carry a key description. */
+/**
+ * Google's rule: only the leaf may carry a key description. It is what stops a
+ * device from issuing a false certificate with its attested key, as the leaf's
+ * issuer doesn't have to be a CA.
+ */
 function readKeyDescription(leaf: X509Certificate, issuers: X509Certificate[]): KeyDescription {
   if (issuers.some((issuer) => getCertificateExtension(issuer.raw, KEY_DESCRIPTION_OID))) {
     throw new Error('Key attestation chain has a key description above the leaf')
@@ -87,7 +95,7 @@ function verifyAgainstTrustedRoots(
 
   const chain = [...certificates.slice(0, -1), trustedRoot]
   assertRootOnlyLast(chain, trustedRoot)
-  const leaf = verifyCertificateSignatures(chain)
+  const leaf = verifyCertificateSignatures(chain, assertIssuedByAttestationCertificate)
   const issuers = chain.slice(1)
   issuers.forEach(assertValidityStarted)
   if (!isFactoryProvisioned(chain)) {

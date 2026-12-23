@@ -6,11 +6,13 @@ import {
   VerifiedBootState,
   createKeyAttestationRoot,
   expiredCopyOf,
+  extendKeyAttestationChain,
   issueKeyAttestationChain,
   PIXEL_3A_KEY_ATTESTATION,
   PIXEL_9A_KEY_ATTESTATION,
 } from '@peage/tests'
-import { type X509Certificate, generateKeyPairSync } from 'node:crypto'
+import { X509Certificate, generateKeyPairSync } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { assertKeyIdMatches } from '../../asserters.ts'
@@ -30,6 +32,29 @@ const serialNumberedRoot = createKeyAttestationRoot({ serialNumber: 'f92009e853b
 
 function decode(chain: string[]): X509Certificate[] {
   return decodeCertificateChain(chain.map(fromBase64))
+}
+
+/** Chains from Google's verifier. They pass every check up to the challenge, which is unknown. */
+function realChainOf(device: string): X509Certificate[] {
+  const directory = '../../../../../../tests/conformance/vectors/android-chains'
+  const pem = readFileSync(new URL(`${directory}/${device}.pem`, import.meta.url), 'utf8')
+  const certificates = pem.match(/-----BEGIN[^]*?-----END CERTIFICATE-----/g) ?? []
+  return certificates.map((certificate) => new X509Certificate(certificate))
+}
+
+function extendedChain(
+  params: Omit<KeyAttestationChainParams, 'root' | 'publicKey'>,
+): X509Certificate[] {
+  const device = generateKeyPairSync('ec', { namedCurve: 'P-256' })
+  const attacker = generateKeyPairSync('ec', { namedCurve: 'P-256' })
+  return decode(
+    extendKeyAttestationChain({
+      chain: issueKeyAttestationChain({ root, publicKey: device.publicKey, ...params }),
+      previousLeafKey: device.privateKey,
+      publicKey: attacker.publicKey,
+      keyDescription: ATTESTED,
+    }),
+  )
 }
 
 type TestChainParams = Partial<Omit<KeyAttestationChainParams, 'publicKey' | 'keyDescription'>> & {
@@ -330,6 +355,33 @@ describe('verifyKeyAttestation chain rules', () => {
     const chain = testChain({ leafNamesAnotherIssuer: true })
     expect(() => verifyKeyAttestation(chain, EXPECTED, [root.certificate])).toThrow(
       /not signed by the next certificate/,
+    )
+  })
+
+  it.each(['pixel-2', 'xperia-10-iii'])(
+    'accepts the real chain of a %s, whose attestation certificate is not a CA',
+    (device) => {
+      const chain = realChainOf(device)
+      expect(chain[1]?.ca).toBe(false)
+      expect(() => verifyKeyAttestation(chain, EXPECTED, GOOGLE_KEY_ATTESTATION_ROOTS)).toThrow(
+        /challenge does not match/,
+      )
+    },
+  )
+
+  it('rejects a non-CA certificate that issued another certificate than the leaf', () => {
+    const chain = extendedChain({
+      intermediate: { isAuthority: false },
+      leafIsAuthority: true,
+      keyDescription: null,
+    })
+    expect(() => verifyKeyAttestation(chain, EXPECTED, [root.certificate])).toThrow(/not a CA/)
+  })
+
+  it('rejects a leaf issued with the attested key of a genuine device', () => {
+    const chain = extendedChain({ keyDescription: ATTESTED })
+    expect(() => verifyKeyAttestation(chain, EXPECTED, [root.certificate])).toThrow(
+      /key description above the leaf/,
     )
   })
 

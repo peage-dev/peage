@@ -11,8 +11,8 @@ other.
 
 The TypeScript packages in the
 [repository](https://github.com/peage-dev/peage) are the reference
-implementation. Where this page and the code disagree, that is a bug in
-one of them.
+implementation, and `go/` holds a server in Go. Where this page and the
+code disagree, that is a bug in one of them.
 
 ## How it works
 
@@ -244,8 +244,11 @@ key of one of Google's attestation roots, which are built into the server. The
 server swaps it for its own copy, because devices sometimes send an old,
 expired copy of the root. No other certificate may carry that key. The
 chain needs at least two certificates. Each must be signed by the next one
-and name it as its issuer, the issuers must be CAs, and the leaf must not
-be one.
+and name it as its issuer, and the leaf must not be a CA. The issuers must
+be CAs, with `keyCertSign` if they have a key usage. The one that issued
+the leaf is exempt from both: on some phones, such as the Pixel 2, the
+factory certificate says it isn't a CA and has no `keyCertSign`.
+Libraries that validate X.509 chains refuse these phones.
 
 Dates are checked on every certificate except the leaf, whose dates are
 set by the device and prove nothing. Each must have reached its start
@@ -263,7 +266,9 @@ Google has two roots today, an RSA one and a P-384 one named
 
 **2. The key description.** The leaf carries an extension with the OID
 `1.3.6.1.4.1.11129.2.1.17`, in which the secure hardware describes the
-key. No other certificate in the chain may carry one. Google documents its
+key. No other certificate in the chain may carry one. This rule is
+essential: without it, a device could use its attested key to issue a
+certificate with a false description. Google documents the
 [schema](https://source.android.com/docs/security/features/keystore/attestation).
 The server checks that:
 
