@@ -5,7 +5,7 @@
     <title>Péage: check that API requests come from your app</title>
     <meta
       name="description"
-      content="TypeScript libraries that check requests to your API come from your iOS or Android app, using Apple's App Attest and Google's Play Integrity."
+      content="Libraries for Node.js, Go and React Native that check requests to your API come from your iOS or Android app, using Apple's App Attest and Google's Play Integrity."
     />
     <meta property="og:title" content="Péage" />
     <meta
@@ -22,9 +22,9 @@
           <p class="notice"><strong>0.x</strong> APIs may change between minor versions.</p>
           <h1>Keep scrapers out of your API</h1>
           <p class="lead">
-            Péage is a set of TypeScript libraries that check requests to your API come from your
-            iOS or Android app, using Apple's App Attest and Google's Play Integrity. A React Native
-            client signs the requests and an Express middleware verifies them.
+            Péage is a set of libraries that check requests to your API come from your iOS or
+            Android app, using Apple's App Attest and Google's Play Integrity. A React Native client
+            signs the requests, and your Node.js or Go server verifies them.
           </p>
           <!--markdown: content/install.md-->
           <p class="hero-links">
@@ -93,8 +93,8 @@
           <li>
             <h3>Verify</h3>
             <p>
-              <code>peage.protect</code> checks the signature against the stored key before your
-              route runs, and answers <code>401</code> if the signature is wrong.
+              The server checks the signature against the stored key before your route runs, and
+              answers <code>401</code> if the signature is wrong.
             </p>
           </li>
         </ol>
@@ -104,8 +104,12 @@
         <h2 id="example">Example</h2>
         <div class="example">
           <div>
-            <h3>Server</h3>
+            <h3>Server in Node.js</h3>
             <!--markdown: content/example-server.md-->
+          </div>
+          <div>
+            <h3>Server in Go</h3>
+            <!--markdown: content/example-server-go.md-->
           </div>
           <div>
             <h3>Client</h3>
@@ -113,7 +117,8 @@
             <p>
               The first time the app calls <code>fetch</code>, the client registers the device's key
               through two endpoints, <code>/peage/challenge</code> and <code>/peage/solve</code>,
-              which <code>peage.router</code> serves.
+              which <code>peage.router</code> serves in Node.js and
+              <code>RegistrationHandler</code> in Go.
             </p>
           </div>
         </div>
@@ -182,12 +187,30 @@
                 </th>
                 <td>Constants and encodings shared by the client and the server.</td>
               </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://pkg.go.dev/github.com/peage-dev/peage/go"
+                    ><code>peage/go</code></a
+                  >
+                </th>
+                <td>The server for Go, as <code>net/http</code> handlers, with no dependencies.</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <a href="https://pkg.go.dev/github.com/peage-dev/peage/go/redisstore"
+                    ><code>peage/go/redisstore</code></a
+                  >
+                </th>
+                <td>
+                  The Redis store for Go. It can share a Redis with <code>@peage/store-redis</code>.
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
         <p class="note">
-          The server packages need Node.js 22.12 or later. The client needs React Native 0.76 or
-          later with the New Architecture.
+          The server packages need Node.js 22.12 or later, or Go 1.26 or later. The client needs
+          React Native 0.76 or later with the New Architecture.
         </p>
       </section>
     </main>

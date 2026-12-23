@@ -11,7 +11,7 @@ const codeTheme = 'github-dark'
 
 const highlighter = await createHighlighter({
   themes: [codeTheme],
-  langs: ['ts', 'http', 'json', 'sh'],
+  langs: ['ts', 'go', 'http', 'json', 'sh'],
 })
 
 function highlightCode(code: string, language: string | undefined): string {
