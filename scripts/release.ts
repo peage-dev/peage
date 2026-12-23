@@ -5,6 +5,7 @@ import type { StagedVersion } from './types.ts'
 import {
   assertAllStaged,
   assertFound,
+  assertGoVersion,
   assertNothingStaged,
   assertOnMain,
   assertOnlyVersionStaged,
@@ -18,6 +19,8 @@ const REPOSITORY = 'peage-dev/peage'
 const PACKAGES = ['protocol', 'core', 'store-memory', 'store-redis', 'express', 'react-native'].map(
   (name) => `@peage/${name}`,
 )
+/** The Redis store comes last: it requires the main module at the same version. */
+const GO_MODULE_DIRECTORIES = ['go', 'go/redisstore']
 const RUN_URL = /\/actions\/runs\/(\d+)/
 const REVIEW_PENDING = /automated review hasn't finished/
 
@@ -59,12 +62,16 @@ function dispatch(workflow: string, tag: string): string {
   return runId
 }
 
-function waitForCi(commit: string): void {
+function findCiRun(commit: string): string {
   const filters = ['--workflow', 'ci.yml', '--event', 'push', '--commit', commit, '--limit', '1']
   const projection = ['--json', 'databaseId', '--jq', '.[0].databaseId // ""']
-  const runId = gh(['run', 'list', ...filters, ...projection])
-  assertFound(runId, `No CI run for ${commit} yet`)
-  watchRun(runId)
+  return gh(['run', 'list', ...filters, ...projection])
+}
+
+function waitForCi(commit: string): void {
+  console.log(`Waiting for the CI run of ${commit}`)
+  waitUntil(() => findCiRun(commit) !== '')
+  watchRun(findCiRun(commit))
 }
 
 /** All six packages share the version of `@peage/protocol`. */
@@ -174,6 +181,7 @@ function main(): void {
   assertOnMain(output('gh', ['api', comparison, '--jq', '.status']), commit)
   waitForCi(commit)
   const version = versionAt(commit)
+  assertGoVersion(output('git', ['show', `${commit}:go/redisstore/go.mod`]), version)
   const tag = `v${version}`
   tagCommit(tag, commit)
   const unpublished = PACKAGES.filter((name) => !isOnNpm(name, version))
@@ -189,6 +197,9 @@ function main(): void {
   }
   for (const name of PACKAGES) {
     waitUntil(() => hasProvenance(name, version))
+  }
+  for (const directory of GO_MODULE_DIRECTORIES) {
+    tagCommit(`${directory}/${tag}`, commit)
   }
   watchRun(dispatch('github-releases.yml', tag))
 }

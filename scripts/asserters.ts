@@ -102,7 +102,17 @@ export function assertOnMain(status: string, commit: string): void {
 export function assertTagOn(taggedCommit: string, tag: string, commit: string): void {
   if (taggedCommit !== commit) {
     throw new Error(
-      `${tag} is on ${taggedCommit}, not ${commit}. Run pnpm changeset version for the next version, or delete the tag if ${tag} never got released.`,
+      `${tag} is on ${taggedCommit}, not ${commit}. Run pnpm version-packages for the next version, or delete the tag if ${tag} never got released.`,
+    )
+  }
+}
+
+/** The Redis store must require the main Go module at the version being released. */
+export function assertGoVersion(goMod: string, version: string): void {
+  const requirement = `github.com/peage-dev/peage/go v${version}`
+  if (!goMod.split('\n').some((line) => line.trim() === requirement)) {
+    throw new Error(
+      `go/redisstore/go.mod does not require ${requirement}. Run pnpm version-packages`,
     )
   }
 }

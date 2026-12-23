@@ -13,6 +13,7 @@
     "build": "tsdown",
     "test": "pnpm -r --if-present test",
     "android:internal": "node scripts/publishAndroidInternal.ts",
+    "version-packages": "changeset version && go mod edit -require=github.com/peage-dev/peage/go@v$(node -p 'require(\"./packages/protocol/package.json\").version') go/redisstore/go.mod",
     "release": "node --env-file-if-exists=.env scripts/release.ts"
   },
   "devDependencies": {
