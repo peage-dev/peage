@@ -1,0 +1,2291 @@
+{
+  "servers": {
+    "main": {
+      "appAttest": {
+        "appId": "ABCDE12345.dev.peage.vectors"
+      },
+      "playIntegrity": {
+        "packageName": "dev.peage.vectors",
+        "decryptionKey": "B+H8JALQkARzM8ecHeP+6wgG4lqjCZACGjg8MzNgPm0=",
+        "verificationKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAErybNI874D8fBU71LNVazJmoQm9nXWuBIUR0AtFZ53oC33pNeg0AUfpo0v3uf93Dg7WTSGJ77qU+mfganOHicwQ==",
+        "trustedRoots": [
+          "-----BEGIN CERTIFICATE-----\nMIIBUzCB+6ADAgECAgkBzb0BZuYdZxMwCgYIKoZIzj0EAwIwJzElMCMGA1UEAwwc\nUMOpYWdlIFRlc3QgQXR0ZXN0YXRpb24gUm9vdDAeFw03MDAxMDEwMDAwMDBaFw00\nODAxMDEwMDAwMDBaMCcxJTAjBgNVBAMMHFDDqWFnZSBUZXN0IEF0dGVzdGF0aW9u\nIFJvb3QwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASlehxRulK1wFfHBEfYnxh6\njFpnBvKc6yeiqTmvbtUeG2cvSTkEX/Oj2p6EuJlSLsnBXqiR52EJ02RZPXsiZFAX\noxAwDjAMBgNVHRMEBTADAQH/MAoGCCqGSM49BAMCA0cAMEQCIC5CbYQWt1IQKJRW\nTPcdXJb7R0KAdeLvtQRA0889XDcaAiB3GY/210CHhXtPva/RoWFwxlltXkbPkUkq\noip8Oi/dSw==\n-----END CERTIFICATE-----\n"
+        ],
+        "revokedSerialNumbers": ["bad5e7"]
+      },
+      "maxKeyAgeSeconds": 2592000,
+      "maxBodyBytes": 1024
+    },
+    "iosOnly": {
+      "appAttest": {
+        "appId": "ABCDE12345.dev.peage.vectors"
+      },
+      "maxKeyAgeSeconds": 2592000,
+      "maxBodyBytes": 1024
+    },
+    "iosDevice": {
+      "appAttest": {
+        "appId": "4GE5Y9U229.dev.peage.RNExample",
+        "environment": "development"
+      },
+      "maxKeyAgeSeconds": 2592000,
+      "maxBodyBytes": 1024
+    },
+    "debug": {
+      "appAttest": {
+        "appId": "ABCDE12345.dev.peage.vectors",
+        "environment": "development"
+      },
+      "debugToken": "vectors-debug-token-0123456789abcdef",
+      "maxKeyAgeSeconds": 2592000,
+      "maxBodyBytes": 1024
+    }
+  },
+  "vectors": [
+    {
+      "description": "Headers: no keyId",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiBywUUwn1K2TvaJbZHyvfhUnrntruknlmIAcq2qG0BgzgIhANxxDVp4sDIgWuiHHMqRFnOh0lG5xFutjIs7KExCRnLQ"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage"
+      }
+    },
+    {
+      "description": "Headers: an empty keyId",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiBNa0owX78W3UXgApOp-O-edmjSQIq78Rs8nbA1Llg35QIgCAIIyHFbTsehhdbIYq2pd9CIOgkcogKLlT233CCHb4s"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage"
+      }
+    },
+    {
+      "description": "Headers: no assertion",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE="
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage"
+      }
+    },
+    {
+      "description": "Headers: an assertion that is not base64url",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "AA=="
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 400
+      }
+    },
+    {
+      "description": "Headers: a keyId without its padding",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiAmTD-GsYOeJg29c-wONqPUzjW8cXihyoVC0dr83K47IwIhAKjoiHeWJTcNi8_WneLziGEn-OMimw549QpNnh7yuQIO"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 400
+      },
+      "referenceError": "Key id is not canonical base64 of 32 bytes"
+    },
+    {
+      "description": "Headers: a keyId whose unused trailing bits are set",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiArV5W1HgUkhdOs_P8zwdp2hnACuSDszQLVmTfG0SyjKwIhANd03AHPaRTkqkKQv_24AE6OfFlo5xkfIWVWcFJn7YDU"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 400
+      },
+      "referenceError": "Key id is not canonical base64 of 32 bytes"
+    },
+    {
+      "description": "Key: never registered",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYSDBGAiEAi0S-R6lwYqnH467j5qe1YQVE2j8jm8hMr0huOuMDxaECIQCGrCQ4HDWzuCOvOpMzKmJd-RaoY10yp_T451vNsM3iHA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"unknown_key\""
+      },
+      "referenceError": "Unknown keyId"
+    },
+    {
+      "description": "Key: never registered, with a body the server could not decode",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiBbzKjsQTeBBFHH09pj-PQ9bliRnR34Uh5AL3Yyw_ASrAIhAIDD-9kZ_noE4aAdghDGwpFYkoGS_vxPntJO6mVqjawi",
+          "Content-Encoding": "br"
+        },
+        "bodyBase64": "eyJoZWxsbyI6IndvcmxkIn0="
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"unknown_key\""
+      },
+      "referenceError": "Unknown keyId"
+    },
+    {
+      "description": "Key: one millisecond before it reaches the maximum age",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1793534410001,
+          "expiresAt": 1796126410001
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYSDBGAiEAm4dmRm4Aw8dRRrXRKbE3u_G9HSmrZuNQCs5yRCVfm_YCIQDIRxeCfRgD1gphNAd500fwPOw4EglioOauNIr7lcfMfg"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Key: at the maximum age",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1793534410000,
+          "expiresAt": 1796126410000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiAhRhTRndilk4M_lUHkj-xR1ISWJbQYuTMYjdYWIOY-MQIhAKxTrAGe2T5g4b9SDPaekYcye-6UFKYAlSPvoWF2lB6A"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"unknown_key\""
+      },
+      "referenceError": "Key reached maxKeyAgeSeconds"
+    },
+    {
+      "description": "Key: registered by another app",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.com.other.app",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiAHgPTBx90bHfmKcHM8DQmEyexrF3buqQ9fhyb7rSkfAAIhAIPaPIAyGXiWNz316fzqtty1NKR5uMV2Xty4Lyefwy4E"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"unknown_key\""
+      },
+      "referenceError": "Key was registered by another app"
+    },
+    {
+      "description": "Key: one of its certificates has been revoked since",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "platform": "play-integrity",
+          "appId": "dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVdDQg1icQa0FR+wp69atvsC/kgF/7fQgzNVR4x2dX71D7xN0to6Iv/SPeIyFvb47IguqrbeV8rUzuZPp2JilqA==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000,
+          "attestationCertificateSerialNumbers": ["1", "bad5e7"]
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "X-Peage-Assertion": "MEYCIQCztpFFdP2StbPrF78cl3HYotXfF3VuOWUN-Wmeidw-WwIhAJX2tKQe3rdJ-c2dGIdvQwOXZjo6vowtGFnwaCp180dd"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"unknown_key\""
+      },
+      "referenceError": "Key attestation chain contains a revoked certificate"
+    },
+    {
+      "description": "Key: its platform is no longer enabled",
+      "server": "iosOnly",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "platform": "play-integrity",
+          "appId": "dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVdDQg1icQa0FR+wp69atvsC/kgF/7fQgzNVR4x2dX71D7xN0to6Iv/SPeIyFvb47IguqrbeV8rUzuZPp2JilqA==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000,
+          "attestationCertificateSerialNumbers": ["1", "abc123"]
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "X-Peage-Assertion": "MEYCIQD9JcHCSWulO9ZM4ru_kX_n7gp9NJ4sv-POLJaDzxnAuwIhANzoS2SXNWsykQXnJmo1dtA-EdTwQHPPnix8He7fm-4i"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 400
+      },
+      "referenceError": "Platform play-integrity is not configured"
+    },
+    {
+      "description": "Target: /api/hello?q=a+b&q=%20&empty=",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello?q=a+b&q=%20&empty=",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiAhvXO4i6cpXequdzvZbBv_iOL6IYBrDuB60LuvzWJDmgIgEfaZPaFSOo-mfDYekSHJvMQ-K0Z656deAs8eJeYQGJc"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: /api//hello/",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api//hello/",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYSDBGAiEAnY69d5mbZ6_wNCW7xpVCKvGqUfwZXONa7crZ1I3oDuYCIQCOqIYDJLEUHefH-CajJ5ww28rITEtlAuf6_9dM_fNVxg"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: /a/../b",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/a/../b",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYSDBGAiEA1XQV4A_lvtTlrOSLNjeipAQkTawBWnQLsjCc1ZuxCAcCIQDvS_v1FSiwkN1kdMcDhiS-JExw1rb94i3BGAbkNWOvYQ"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: /a/%2e%2e/b",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/a/%2e%2e/b",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEApQNulwNXMI0m6vYbeajRMgRmNDcA4bRwoRtpw4_Y3SMCIAjkHqyHrZRI-_lRYwZ72DooTG-E8_LsVmZ16fS9b6va"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: /a%2Fb",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/a%2Fb",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEAt_zO0u7Se-dYKnWQIhfPHa2G2Ult0m7V77zfEKc2MsACIGny-K_RUn1FzqC6oY8JlWPIqmhJ1VSyZe89EdaWHwHP"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: /api/hello?",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello?",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiBGm-fGSgs9NSI8xrc7OQhNL8Kkp9s9R8lbPFtO0mmE5AIhAMTfGINCcMI7wNKSu0Qe8VIotXcqusMY3ZzoWNdEN184"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: http://api.example.com/api/hello?x=1",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "http://api.example.com/api/hello?x=1",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEAoUB8TmEGgJhNbV615VzmKbaT6wt1hMc_HFBka75YxdcCIHcEapPe57VstFvg8OKKSEUY1-ef0JSb-mk4v9VvZykd"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: https://api.example.com:8443/a%2Fb",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "https://api.example.com:8443/a%2Fb",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEApDE_tL0jz624RNle_cCySWrXVFWqN2SB23I57HqzgcICICUSm0ncmVfouwhGSRqRBUnmbFhSKZjXjeiiqDOZ4DNh"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: http://[::1]:80/api/hello",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "http://[::1]:80/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEApmuUj3jXkkhLThbhbjVDUVcXKa1-E3gHJnvzWyib8J8CIFWeAyJwRJUY985h5CX4HLx6Lzai8bUSOPByjHwuNrQX"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: http://api.example.com",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "http://api.example.com",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiAd03IBb9CBf5Z36KkrtI7U3vfNxEbfrj6o0LdLH0jCqwIhAMzO6gAoLDHx_xs4fCuFWqC6mXkOjUMtxJryFjle6bW9"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: http://api.example.com?x=1",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "http://api.example.com?x=1",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiBM8Y8im6n8hpX1GNjswHsBb0VS3rdcRM2x5-Oj6EkobAIgOi8iGGT-G_XmBbY9HKV_lrvLRMEsTSHnr8lpMZ2o8bk"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Target: ftp://api.example.com/api/hello, which the server must not guess at",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "ftp://api.example.com/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiB1h2PDX6sWu2feI08tMfxv9OVY0woqa-pWfvZHTOdWugIgfVjqWvNOIuFiZlqebwSbuLvSY9T441CAlms-ZQxtSVw"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 400
+      }
+    },
+    {
+      "description": "Target: http://user@api.example.com/api/hello, which the server must not guess at",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "http://user@api.example.com/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEA4kntJqUBgFPNSpfM6cviHnS-HTH-112Os9rZoGtC72wCIGGhurFOnq9JyHj-QS-sl5xICZ8YHNygmZlP0z0avogm"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 400
+      }
+    },
+    {
+      "description": "Target: http://api.example.com:/api/hello, which the server must not guess at",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "http://api.example.com:/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiBoUEN4LEkedb7nzGud-OPX5mavUOmJV4TG71uTPzpDhQIhAKTMl-XMuwCx3lgWWt0m8hUUtAX_lOyL-NSQo9-mS9mp"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 400
+      }
+    },
+    {
+      "description": "Target: a path signed decoded but sent percent-encoded",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/a%2Fb",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiBBxxGTtYNBQgzjvAvB-nMZ_uFeLTAsIEAyJrhB-x2FJwIgXR_B1Jjofa-pTrJOncmEt8DoyK1jaEEDUZPBrbsVZfY"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Assertion signature does not match any recent time bucket"
+    },
+    {
+      "description": "Body: a plain body",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiAYvxK80EymbCFxR6SCPUESuSaxB4iIBuUn5HIipbpDFwIgF0glDynKY9vJPTInX6S75CaeEPq_zkJzsTxSWGzJ-YI"
+        },
+        "bodyBase64": "eyJoZWxsbyI6IndvcmxkIn0="
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Body: changed after signing",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYSDBGAiEA6qTZZCjDY_58uLUOXB6mwJpQYU7I--M4cYrMeb7xIIUCIQCDb9nxhZxxIbFs-O5QF1U9i6iCZPxon32aPcQVALEA8w"
+        },
+        "bodyBase64": "eyJoZWxsbyI6IncwcmxkIn0="
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Assertion signature does not match any recent time bucket"
+    },
+    {
+      "description": "Body: exactly at the limit",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiBpiOdIYmulubJO0xrWBYt1MfpKCwPqEkGs3ibqfi_kWAIgTjxI3eUaJjL8OilBxiKV37bLP66J30ZiDnEGxCqzqC8"
+        },
+        "bodyBase64": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYQ=="
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Body: one byte over the limit",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiAQgXSOcoWAlXkw1vZ2b3haEZNoqx2OxHf3B_MW0y32FwIhAK5HSkxpL1C_DweRWP6H7IOMaTBiJFdeL4UYGpoBWxEY"
+        },
+        "bodyBase64": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE="
+      },
+      "response": {
+        "status": 413
+      }
+    },
+    {
+      "description": "Body: over the limit once decompressed",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEAwRCJC3wmzCNRo6h0-WFiotlt_BddjwBNfaWk0Zzzcg0CIDZkTVPCyP_1XaPyjJ0EvLyVCaZyJGC8tISgVe3bH2CR",
+          "Content-Encoding": "gzip"
+        },
+        "bodyBase64": "H4sIAAAAAAAAE0tMHAWjYBSMWAAA/OB2WgEEAAA="
+      },
+      "response": {
+        "status": 413
+      }
+    },
+    {
+      "description": "Body: identity",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiA6dSpZZqboWzWZkgIeOwhjvwU8kPEXFznk89Gn0FvSWgIgL2e9etX6txrCf7fFsDSPwBGz7ArnyrzYAlWfHjgNGK8",
+          "Content-Encoding": "identity"
+        },
+        "bodyBase64": "eyJoZWxsbyI6IndvcmxkIn0="
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Body: gzip",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEA-0uZvCFAlZ98yiZiiC15B4IuuMoo19RI6iI320mRG1wCIDxSfh8NuvzLnzB-R8hl-DqnR3rE8hyWezYLIb76P0NE",
+          "Content-Encoding": "gzip"
+        },
+        "bodyBase64": "H4sIAAAAAAAAE6tWykjNyclXslIqzy/KSVGqBQDRQQnYEQAAAA=="
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Body: GZIP in capitals",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYSDBGAiEAykBaCv6YQyx9rC-4WcgZQscVfngfLa0dknIyX9tt_fkCIQD_dXGacWBm8P7C1Kjb4d4I3sLApv3RZfY68wUZHQZpOg",
+          "Content-Encoding": "GZIP"
+        },
+        "bodyBase64": "H4sIAAAAAAAAE6tWykjNyclXslIqzy/KSVGqBQDRQQnYEQAAAA=="
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Body: deflate",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiAnT4WFo8sjs0rKLtassNUNjw5aWsKl8qfGfACaP1ea5gIhAMb_0CkDwoaeAgiicvuVRZtKg4_QHTpO7k1BiusmfmHx",
+          "Content-Encoding": "deflate"
+        },
+        "bodyBase64": "eJyrVspIzcnJV7JSKs8vyklRqgUANWsF9w=="
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Body: gzip in two members",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiBXd7_SAwJ889EmqwiPDcPMK1xf0DfnVANARh142HM4ogIgZZaoa1nSyEa3Y7DwwoyPD52Fm1121-SViGCY8cMRmvw",
+          "Content-Encoding": "gzip"
+        },
+        "bodyBase64": "H4sIAAAAAAAAE6tWykjNAQB/aVFYBQAAAB+LCAAAAAAAABPLyVeyUirPL8pJUaoFAPH5EjoMAAAA"
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Body: announced as gzip but empty",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEArwRGAQHSv2QaRfwC4j_66OKZuWWZmmSjulRuay6S5NMCIDR-lHc-gXY-RVll9pGYMMo074hKGxdaaY8dtrsSva4a",
+          "Content-Encoding": "gzip"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Body: deflate without its zlib header",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiA8R1z9QalumkR1Y5d3rgQBjgh4_UY4-G_nRZ3v1xhG8QIgJYP88gHC5pVvy82X0idYlaPy1pu0aPEr1SFAwxVYza8",
+          "Content-Encoding": "deflate"
+        },
+        "bodyBase64": "q1bKSM3JyVeyUirPL8pJUaoFAA=="
+      },
+      "response": {
+        "status": 400
+      }
+    },
+    {
+      "description": "Body: announced as gzip but plain",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYSDBGAiEA15G0mE2bDEOLPlLBtfrBLFTG10975aDAPTCq-LG3T3ECIQCGVhU3qm2j39dkyuuQDUz7Kqs0ourVbiPtQNd_kAQ40Q",
+          "Content-Encoding": "gzip"
+        },
+        "bodyBase64": "eyJoZWxsbyI6IndvcmxkIn0="
+      },
+      "response": {
+        "status": 400
+      }
+    },
+    {
+      "description": "Body: gzip cut short",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYSDBGAiEArX2j35PfzaQb6y57iinSgLtaAnW4k5wvyNBou2xhPcgCIQD8gsOcFnel0mUOA6X5-xMYwfOSvdWeNa1b9N90PEhiDw",
+          "Content-Encoding": "gzip"
+        },
+        "bodyBase64": "H4sIAAAAAAAAE6tWykjNyclXslIqzy/KSVGqBQDRQQnY"
+      },
+      "response": {
+        "status": 400
+      }
+    },
+    {
+      "description": "Body: gzip followed by other bytes",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEA1G2GYxD1KzKlRxVx6ZHKnD0NxTXgarCyCk_9VRPTysYCICklHFemB9cE16etFg0sqVe0mD2DkWmE8wnHKKp5nedY",
+          "Content-Encoding": "gzip"
+        },
+        "bodyBase64": "H4sIAAAAAAAAE6tWykjNyclXslIqzy/KSVGqBQDRQQnYEQAAAGV4dHJh"
+      },
+      "response": {
+        "status": 400
+      }
+    },
+    {
+      "description": "Body: deflate followed by other bytes",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiBK6VAWLEogZzX_yxsk28VSadvrAWJyepzfEEGexT_llgIgKZ7PgenlC7YzUU-ws6jNKuNlo1lEwS_z40m-8vqUqDU",
+          "Content-Encoding": "deflate"
+        },
+        "bodyBase64": "eJyrVspIzcnJV7JSKs8vyklRqgUANWsF92V4dHJh"
+      },
+      "response": {
+        "status": 400
+      }
+    },
+    {
+      "description": "Body: brotli",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEA5RbPv76M3119lxyz3u-iJvC0vlc3Hqqg7LnTesMs-QECIFqILYlC8fvquVEpZxwJRMY4-HOckZWtXLnSjxNNDwMn",
+          "Content-Encoding": "br"
+        },
+        "bodyBase64": "CwiAeyJoZWxsbyI6IndvcmxkIn0D"
+      },
+      "response": {
+        "status": 415
+      }
+    },
+    {
+      "description": "Body: a list of codings",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEA1NdNUKFDiynZEF9JaRFLvNaQSNylX6Z1fLGcAMAcTfMCID-nVGuc-lOC0HrNnnRRGtThaPVjT3RNfZAMu8KuRMX9",
+          "Content-Encoding": "gzip, identity"
+        },
+        "bodyBase64": "H4sIAAAAAAAAE6tWykjNyclXslIqzy/KSVGqBQDRQQnYEQAAAA=="
+      },
+      "response": {
+        "status": 415
+      }
+    },
+    {
+      "description": "Body: an empty Content-Encoding",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiBxjofcCihjZbIMlyCSHfEeEOif0-qRstPsioBdTGH6YwIgJCiB6PbcV0cw11LWB3nl2RFDu8xQRauSqBnwvJ7xUbA",
+          "Content-Encoding": ""
+        },
+        "bodyBase64": "eyJoZWxsbyI6IndvcmxkIn0="
+      },
+      "response": {
+        "status": 415
+      }
+    },
+    {
+      "description": "Signature: iOS",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEAkRVHgXIY0EFzeOLL42BZGMvRHmz0oWvRV1Q6gwM48uoCIDZ6g5ieiEzvdUNA8_kNmTEGYowOFMIdIK1Mw7y8wNWN"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Signature: Android",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "platform": "play-integrity",
+          "appId": "dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVdDQg1icQa0FR+wp69atvsC/kgF/7fQgzNVR4x2dX71D7xN0to6Iv/SPeIyFvb47IguqrbeV8rUzuZPp2JilqA==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000,
+          "attestationCertificateSerialNumbers": ["1", "abc123"]
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "X-Peage-Assertion": "MEYCIQD2Yfp9FPeU2mU3H4bUdFiEe5Uls59JJ4ro3NjrDyVXcQIhAOooAEou0YckBGdX_hFL4_N80pSKZl7fKqdFOYO-4DV2"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Signature: app-attest, signed in the previous bucket",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiB72Iv3UFWGD3zQU5SaRvldHMaf0pkkG9zq822GUZxhpgIgAO52ZDTv9Z7qTd-8mABhaVDH67bt2gi-RUXnka8WZi0"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Signature: app-attest, signed in the next bucket",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEA6pKsXNci2Vw9BX3ci3uYaEKN9mv0h40AIx48ZxlsjWUCIB3-cwMfWBABOnfzUOq2loJvt-9uTEbA9A07CjsyBLc1"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Signature: app-attest, signed in two buckets before",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiAv4bFDLoIGYNVAE649GU4PUBLhE-RkOOSx7dMClMEQFgIhAOX4Pb3dxkDDa4VWgpShObunD_skQJaMOcYxnm9qT0fF"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Assertion signature does not match any recent time bucket"
+    },
+    {
+      "description": "Signature: app-attest, signed in two buckets ahead",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRjBEAiAtc2dARC1F1lp0s3Cad8m_t6LecA60iiRWbaYv6N1VQgIgcR8ZXnx1_qPCbhG33RlBTHp_q0nqd1QzlrGcNaAOhSs"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Assertion signature does not match any recent time bucket"
+    },
+    {
+      "description": "Signature: play-integrity, signed in the previous bucket",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "platform": "play-integrity",
+          "appId": "dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVdDQg1icQa0FR+wp69atvsC/kgF/7fQgzNVR4x2dX71D7xN0to6Iv/SPeIyFvb47IguqrbeV8rUzuZPp2JilqA==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000,
+          "attestationCertificateSerialNumbers": ["1", "abc123"]
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "X-Peage-Assertion": "MEUCIBB6KJoEQLkIKUv1aflghe0hftmsxJZE7jAyYv-GI5PMAiEA3l0878IcKZHLH_Bw0-X85_QyT4kO8cX6KZDkJXigwUw"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Signature: play-integrity, signed in the next bucket",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "platform": "play-integrity",
+          "appId": "dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVdDQg1icQa0FR+wp69atvsC/kgF/7fQgzNVR4x2dX71D7xN0to6Iv/SPeIyFvb47IguqrbeV8rUzuZPp2JilqA==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000,
+          "attestationCertificateSerialNumbers": ["1", "abc123"]
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "X-Peage-Assertion": "MEQCIAkfZEjxOtEBdCvcQDzaLyJ8wbb24zYqToYgW3cms_m9AiBr8fTPNpSCtDrwfcAOKXn9Y-NG5_oR1Jt3RxDImykiWw"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Signature: play-integrity, signed in two buckets before",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "platform": "play-integrity",
+          "appId": "dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVdDQg1icQa0FR+wp69atvsC/kgF/7fQgzNVR4x2dX71D7xN0to6Iv/SPeIyFvb47IguqrbeV8rUzuZPp2JilqA==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000,
+          "attestationCertificateSerialNumbers": ["1", "abc123"]
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "X-Peage-Assertion": "MEYCIQDC_LODS61uJAZ956awOY-yLZhubkGyJpPVoa3_ebKVoQIhALRZCP8-VC32us6rDk4XgbfdgEJ1KvvLxVIY3O0GwR3P"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Assertion signature does not match any recent time bucket"
+    },
+    {
+      "description": "Signature: play-integrity, signed in two buckets ahead",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "platform": "play-integrity",
+          "appId": "dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVdDQg1icQa0FR+wp69atvsC/kgF/7fQgzNVR4x2dX71D7xN0to6Iv/SPeIyFvb47IguqrbeV8rUzuZPp2JilqA==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000,
+          "attestationCertificateSerialNumbers": ["1", "abc123"]
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "X-Peage-Assertion": "MEUCIDg_E-91qneLSLBX2-lB0mWr2kM5CE12nqsBEl-Bpg-sAiEA1wYsGhOfHOe9FCkxdyAdbzEq6UsWe4YI0dy6nksl7tY"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Assertion signature does not match any recent time bucket"
+    },
+    {
+      "description": "Signature: Android, sent with another method",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "platform": "play-integrity",
+          "appId": "dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVdDQg1icQa0FR+wp69atvsC/kgF/7fQgzNVR4x2dX71D7xN0to6Iv/SPeIyFvb47IguqrbeV8rUzuZPp2JilqA==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000,
+          "attestationCertificateSerialNumbers": ["1", "abc123"]
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "X-Peage-Assertion": "MEQCIDp6njzAighChejkImU2Jydf5eWYx2o8q337yDcrgMybAiA2_ZLnwcbFLijypqKBPAHdy8QZHNS-i0Q2XxzX7uRjlA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Assertion signature does not match any recent time bucket"
+    },
+    {
+      "description": "Signature: Android, last byte changed",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "platform": "play-integrity",
+          "appId": "dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVdDQg1icQa0FR+wp69atvsC/kgF/7fQgzNVR4x2dX71D7xN0to6Iv/SPeIyFvb47IguqrbeV8rUzuZPp2JilqA==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000,
+          "attestationCertificateSerialNumbers": ["1", "abc123"]
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "X-Peage-Assertion": "MEQCIGI2BBRyJDcIMVhaTX_-mVbcJBSA1abE-9A-JA6CEIQMAiBDEo5l09uhh9mmJzeHbvFMOEwwEaC4aui5462QfPwpnA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Assertion signature does not match any recent time bucket"
+    },
+    {
+      "description": "Signature: Android, as raw r ‖ s instead of DER",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "platform": "play-integrity",
+          "appId": "dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVdDQg1icQa0FR+wp69atvsC/kgF/7fQgzNVR4x2dX71D7xN0to6Iv/SPeIyFvb47IguqrbeV8rUzuZPp2JilqA==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000,
+          "attestationCertificateSerialNumbers": ["1", "abc123"]
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "8vxHnIynlWS1LdssTcCR8jvdvdaNlKJJMYgsj9p9Xz4=",
+          "X-Peage-Assertion": "kDaYQJakne8KaMJ0y9jYO3oxyjDTKHFYy2etDkKEsh9mk50OFqvrQgsJqjnHgzrTIWXRcsiCeqakBcwgncdhKA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Assertion signature does not match any recent time bucket"
+    },
+    {
+      "description": "Signature: an Android-style signature under an iOS key",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "MEQCID6fDhPlnxto7ZbXAoyx-eIk1AybiPrPssVxCi8FokZfAiBDXog3urhfUbb5M0Aa-UItXzG0Y5q8ZRm40eR0RP76DA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Extra data in input"
+    },
+    {
+      "description": "Assertion: authenticatorData with the iOS 27 extensions",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVhj4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhvAAAAAAKJ3YXBwbGVfYnVuZGxlX3ZlcnNpb25fMDFhMXgcYXBwbGVfdmFsaWRhdGlvbl9jYXRlZ29yeV8wMUQDAAAAaXNpZ25hdHVyZVhHMEUCICzfOj-ku-tLcOJDCxylg41na2hV-Twtz7HqjRrsn1x3AiEAmgDuu4sSoWkT_PoAFUm0Ubxz33-K1FsAkipuuiJ67sU"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Assertion: the iOS 27 extensions removed",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhvAAAAAAGlzaWduYXR1cmVYRzBFAiAs3zo_pLvrS3DiQwscpYONZ2toVfk8Lc-x6o0a7J9cdwIhAJoA7ruLEqFpE_z6ABVJtFG8c99_itRbAJIqbroieu7F"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Assertion signature does not match any recent time bucket"
+    },
+    {
+      "description": "Assertion: made by another app",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl3vMbXRJ2IQiCvYFYhdolYU99H_KuPKSI90kp_O5FYCsAAAAAAGlzaWduYXR1cmVYRzBFAiEAkNCpJIo1tklXulhrc2pdIH15l9HBefR3xP2LuQ607fUCIEGtnfjlFxZwxhGXXYpo8HgQwXquAEsBsv37wOd3DhYT"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "App Attest rpIdHash does not match the configured App ID"
+    },
+    {
+      "description": "Assertion: a repeated key",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "o2lzaWduYXR1cmVYRzBFAiAs3zo_pLvrS3DiQwscpYONZ2toVfk8Lc-x6o0a7J9cdwIhAJoA7ruLEqFpE_z6ABVJtFG8c99_itRbAJIqbroieu7FcWF1dGhlbnRpY2F0b3JEYXRhWGPhEcJK-WDhccQwWZTy6DUVSIkdSJnqHoGenGmFe8JWG8AAAAAAondhcHBsZV9idW5kbGVfdmVyc2lvbl8wMWExeBxhcHBsZV92YWxpZGF0aW9uX2NhdGVnb3J5XzAxRAMAAABxYXV0aGVudGljYXRvckRhdGFYY-ERwkr5YOFxxDBZlPLoNRVIiR1ImeoegZ6caYV7wlYbwAAAAACid2FwcGxlX2J1bmRsZV92ZXJzaW9uXzAxYTF4HGFwcGxlX3ZhbGlkYXRpb25fY2F0ZWdvcnlfMDFEAwAAAA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Duplicate key"
+    },
+    {
+      "description": "Assertion: the length of a key not in its shortest form",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "omlzaWduYXR1cmVYRzBFAiAs3zo_pLvrS3DiQwscpYONZ2toVfk8Lc-x6o0a7J9cdwIhAJoA7ruLEqFpE_z6ABVJtFG8c99_itRbAJIqbroieu7FeBFhdXRoZW50aWNhdG9yRGF0YVhj4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhvAAAAAAKJ3YXBwbGVfYnVuZGxlX3ZlcnNpb25fMDFhMXgcYXBwbGVfdmFsaWRhdGlvbl9jYXRlZ29yeV8wMUQDAAAA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Unexpectedly long integer encoding"
+    },
+    {
+      "description": "Assertion: authenticatorData as an indefinite-length byte string",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "omlzaWduYXR1cmVYRzBFAiAs3zo_pLvrS3DiQwscpYONZ2toVfk8Lc-x6o0a7J9cdwIhAJoA7ruLEqFpE_z6ABVJtFG8c99_itRbAJIqbroieu7FcWF1dGhlbnRpY2F0b3JEYXRhX1gx4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhvAAAAAAKJ3YXBwbGVfYnVuZFgybGVfdmVyc2lvbl8wMWExeBxhcHBsZV92YWxpZGF0aW9uX2NhdGVnb3J5XzAxRAMAAAD_"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Streaming not supported"
+    },
+    {
+      "description": "Assertion: authenticatorData in a CBOR tag",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "omlzaWduYXR1cmVYRzBFAiAs3zo_pLvrS3DiQwscpYONZ2toVfk8Lc-x6o0a7J9cdwIhAJoA7ruLEqFpE_z6ABVJtFG8c99_itRbAJIqbroieu7FcWF1dGhlbnRpY2F0b3JEYXRh2EBYY-ERwkr5YOFxxDBZlPLoNRVIiR1ImeoegZ6caYV7wlYbwAAAAACid2FwcGxlX2J1bmRsZV92ZXJzaW9uXzAxYTF4HGFwcGxlX3ZhbGlkYXRpb25fY2F0ZWdvcnlfMDFEAwAAAA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "App Attest assertion authenticatorData is"
+    },
+    {
+      "description": "Assertion: an integer key",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "o2lzaWduYXR1cmVYRzBFAiAs3zo_pLvrS3DiQwscpYONZ2toVfk8Lc-x6o0a7J9cdwIhAJoA7ruLEqFpE_z6ABVJtFG8c99_itRbAJIqbroieu7FcWF1dGhlbnRpY2F0b3JEYXRhWGPhEcJK-WDhccQwWZTy6DUVSIkdSJnqHoGenGmFe8JWG8AAAAAAondhcHBsZV9idW5kbGVfdmVyc2lvbl8wMWExeBxhcHBsZV92YWxpZGF0aW9uX2NhdGVnb3J5XzAxRAMAAAABAA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "App Attest assertion is not a CBOR map with text keys"
+    },
+    {
+      "description": "Assertion: the self-described CBOR tag around it",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "2dn3omlzaWduYXR1cmVYRzBFAiAs3zo_pLvrS3DiQwscpYONZ2toVfk8Lc-x6o0a7J9cdwIhAJoA7ruLEqFpE_z6ABVJtFG8c99_itRbAJIqbroieu7FcWF1dGhlbnRpY2F0b3JEYXRhWGPhEcJK-WDhccQwWZTy6DUVSIkdSJnqHoGenGmFe8JWG8AAAAAAondhcHBsZV9idW5kbGVfdmVyc2lvbl8wMWExeBxhcHBsZV92YWxpZGF0aW9uX2NhdGVnb3J5XzAxRAMAAAA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "App Attest assertion is not a CBOR map with text keys"
+    },
+    {
+      "description": "Assertion: another CBOR item after it",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "omlzaWduYXR1cmVYRzBFAiAs3zo_pLvrS3DiQwscpYONZ2toVfk8Lc-x6o0a7J9cdwIhAJoA7ruLEqFpE_z6ABVJtFG8c99_itRbAJIqbroieu7FcWF1dGhlbnRpY2F0b3JEYXRhWGPhEcJK-WDhccQwWZTy6DUVSIkdSJnqHoGenGmFe8JWG8AAAAAAondhcHBsZV9idW5kbGVfdmVyc2lvbl8wMWExeBxhcHBsZV92YWxpZGF0aW9uX2NhdGVnb3J5XzAxRAMAAAAA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Extra data in input"
+    },
+    {
+      "description": "Debug token: the right one",
+      "server": "debug",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-Debug-Token": "vectors-debug-token-0123456789abcdef"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Debug token: a wrong one, even with a valid signature",
+      "server": "debug",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYSDBGAiEAx_JMp4iwUN-STmRPZ0VkzHxnyOwQIyaFrH4gozZZd28CIQCRHrGFOzOWU5CCjdejMvo-RFQWXqq4X8n2_YvQBTlE7g",
+          "X-Peage-Debug-Token": "vectors-debug-token-0123456789abcdefx"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage error=\"invalid_signature\""
+      },
+      "referenceError": "Debug token does not match"
+    },
+    {
+      "description": "Debug token: an empty one, with a valid signature",
+      "server": "debug",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "platform": "app-attest",
+          "appId": "ABCDE12345.dev.peage.vectors",
+          "environment": "production",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHY7Wnb1h7m4/Mgke1coxu3I4XX+4/TjOIPHxmgEqkKRYeQAfFy7k/GfxGwqynnOI/G/Hvlc9Hff2fuihr09n0w==",
+          "attestedAt": 1796126350000,
+          "expiresAt": 1798718350000
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "VZsd5YmhBxPMDU5Zo6y4SV5rGFRz8KTI/grNtn6kIvE=",
+          "X-Peage-Assertion": "onFhdXRoZW50aWNhdG9yRGF0YVgl4RHCSvlg4XHEMFmU8ug1FUiJHUiZ6h6BnpxphXvCVhsAAAAAAGlzaWduYXR1cmVYRzBFAiEAttEQbNv0je1tk6xVog1k5Rs5aQhclwwbDTOrxCWXO98CICPAS_bZbRkT06zdlaE0ovtrA1FcG9XcL6e37hPAQg3O",
+          "X-Peage-Debug-Token": ""
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    {
+      "description": "Debug token: sent to a server that has none",
+      "server": "main",
+      "now": 1796126410000,
+      "storedChallenges": [],
+      "storedKeys": [],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-Debug-Token": "vectors-debug-token-0123456789abcdef"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 401,
+        "wwwAuthenticate": "Peage"
+      }
+    },
+    {
+      "description": "Signature: a real iPhone 16 on iOS 27",
+      "server": "iosDevice",
+      "now": 1793103822451,
+      "storedChallenges": [],
+      "storedKeys": [
+        {
+          "keyId": "l4kgRZxs9A6XviqF4wRgxr/dicrsVNFygwoojyWq/VY=",
+          "platform": "app-attest",
+          "appId": "4GE5Y9U229.dev.peage.RNExample",
+          "environment": "development",
+          "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEDxQdRDpPw1q3bfZY5rW9+oJYcQGEjb1gxK+iPa356eKTP6SQHNgam4IGHEUpvcTRcRbuDB2CVtfUgZAXNmc9sA==",
+          "attestedAt": 1793103821451,
+          "expiresAt": 1795695821451
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "target": "/api/hello",
+        "headers": {
+          "X-Peage-KeyId": "l4kgRZxs9A6XviqF4wRgxr/dicrsVNFygwoojyWq/VY=",
+          "X-Peage-Assertion": "omlzaWduYXR1cmVYRzBFAiEA4_emjViEvlwS9sZ3U3TDBpQBIZicCvQG9cBk3rgDmzMCIC47WJgoLWVTBJWKdEm_gq4qg-8Pf7c_DCZ69FoZnVy4cWF1dGhlbnRpY2F0b3JEYXRhWGPgj_zJYDaBZfe_QOJZ8xfujUyGRE7eR1aiO7PVAaONQsAAAAABondhcHBsZV9idW5kbGVfdmVyc2lvbl8wMWExeBxhcHBsZV92YWxpZGF0aW9uX2NhdGVnb3J5XzAxRAMAAAA"
+        },
+        "bodyBase64": ""
+      },
+      "response": {
+        "status": 200
+      }
+    }
+  ]
+}

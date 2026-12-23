@@ -14,6 +14,9 @@ import {
   newDeviceKey,
   playIntegrityRegistrationProof,
   signPlayIntegrityRequest,
+  IOS_27_ASSERTION,
+  IOS_27_ATTESTATION,
+  IOS_27_DEVICE,
 } from '@peage/tests'
 import { type KeyObject, generateKeyPairSync } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -30,11 +33,6 @@ import type {
 import { CHALLENGE_TTL_MS } from '../challenges.ts'
 import { PeageError } from '../errors.ts'
 import { createPeage } from '../index.ts'
-import {
-  IOS_27_ASSERTION,
-  IOS_27_ATTESTATION,
-  IOS_27_DEVICE,
-} from '../verifiers/ios/__tests__/deviceFixtures.ts'
 
 const PACKAGE_NAME = 'dev.peage.core'
 const UNISSUED_CHALLENGE = 'A'.repeat(43)

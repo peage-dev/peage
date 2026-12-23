@@ -1,9 +1,8 @@
-import { newDeviceKey } from '@peage/tests'
+import { newDeviceKey, IOS_27_DEVICE } from '@peage/tests'
 import { generateKeyPairSync } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 
 import { assertKeyIdMatches } from '../asserters.ts'
-import { IOS_27_DEVICE } from '../ios/__tests__/deviceFixtures.ts'
 
 describe('assertKeyIdMatches', () => {
   it('accepts a real device keyId against its public key', () => {

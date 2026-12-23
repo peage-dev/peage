@@ -1,5 +1,12 @@
 import { PLATFORM_APP_ATTEST, concatBytes, toBase64 } from '@peage/protocol'
-import { IOS_27_AUTHENTICATOR_EXTENSIONS } from '@peage/tests'
+import {
+  IOS_27_AUTHENTICATOR_EXTENSIONS,
+  encodeCborMap,
+  encodeCborMapOfEncodedEntries,
+  encodeLongFormTextString,
+  IOS_27_ATTESTATION,
+  IOS_27_DEVICE,
+} from '@peage/tests'
 import { Tag, encode } from 'cbor2'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -21,7 +28,6 @@ import {
   verifyCertificateChain,
   verifyChallenge,
 } from '../verifyAppAttestAttestation.ts'
-import { encodeCborMap, encodeCborMapOfEncodedEntries, encodeLongFormTextString } from './cbor.ts'
 import {
   NONCE_AUTH_DATA,
   NONCE_CHALLENGE,
@@ -30,7 +36,6 @@ import {
   TEST_CHAIN,
   UNRELATED_ROOT,
 } from './certificateFixtures.ts'
-import { IOS_27_ATTESTATION, IOS_27_DEVICE } from './deviceFixtures.ts'
 import { generateDerNonce } from './nonceExtension.ts'
 
 const PADDING = new Uint8Array(APP_ATTEST_PROOF_MIN_BYTES).fill(7)

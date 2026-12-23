@@ -1,0 +1,62 @@
+[
+  {
+    "description": "the example in wire-format.md",
+    "unixSeconds": 1779742950,
+    "bucket": 1779742950,
+    "method": "GET",
+    "path": "/api/hello",
+    "body": "",
+    "canonicalBytes": "70656167652d726571756573742d76310a313737393734323935300a4745540a2f6170692f68656c6c6f0ae3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clientDataHash": "07bcb302abc4691f87ec39ba843c073f3945f74a254021534deed321b0ae9422"
+  },
+  {
+    "description": "the last second of a bucket",
+    "unixSeconds": 1779742979,
+    "bucket": 1779742950,
+    "method": "GET",
+    "path": "/api/hello",
+    "body": "",
+    "canonicalBytes": "70656167652d726571756573742d76310a313737393734323935300a4745540a2f6170692f68656c6c6f0ae3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clientDataHash": "07bcb302abc4691f87ec39ba843c073f3945f74a254021534deed321b0ae9422"
+  },
+  {
+    "description": "the first second of the next bucket",
+    "unixSeconds": 1779742980,
+    "bucket": 1779742980,
+    "method": "GET",
+    "path": "/api/hello",
+    "body": "",
+    "canonicalBytes": "70656167652d726571756573742d76310a313737393734323938300a4745540a2f6170692f68656c6c6f0ae3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clientDataHash": "74bbe78bff3e0684158a307637d37b6f309cbb0987d2038499ef04f320dd2a5c"
+  },
+  {
+    "description": "a JSON body",
+    "unixSeconds": 1779742950,
+    "bucket": 1779742950,
+    "method": "POST",
+    "path": "/api/echo",
+    "body": "7b2268656c6c6f223a22776f726c64227d",
+    "canonicalBytes": "70656167652d726571756573742d76310a313737393734323935300a504f53540a2f6170692f6563686f0a93a23971a914e5eacbf0a8d25154cda309c3c1c72fbb9914d47c60f3cb681588",
+    "clientDataHash": "7b72f163f4749a128313c4bd1e414864361989092a03de6557fd48bd2a6766ef"
+  },
+  {
+    "description": "a body that is not UTF-8",
+    "unixSeconds": 1779742950,
+    "bucket": 1779742950,
+    "method": "PUT",
+    "path": "/api/upload",
+    "body": "00ff0a0d80",
+    "canonicalBytes": "70656167652d726571756573742d76310a313737393734323935300a5055540a2f6170692f75706c6f61640a896a425d1fade64e368ccca61003182138e59b7050bca9a7ec8f4ca99646f9fb",
+    "clientDataHash": "3a8a133d357ad7250b55b04f2ed508eeb0559fc4cb79b48fa69c40c5c76906e5"
+  },
+  {
+    "description": "a path that must not be decoded, resolved or cleaned",
+    "unixSeconds": 1779742950,
+    "bucket": 1779742950,
+    "method": "GET",
+    "path": "/a//b/../%2e%2E/c%2Fd?q=a+b&q=%20&empty=",
+    "body": "",
+    "canonicalBytes": "70656167652d726571756573742d76310a313737393734323935300a4745540a2f612f2f622f2e2e2f2532652532452f63253246643f713d612b6226713d25323026656d7074793d0ae3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clientDataHash": "4cef190eeffbfb8f67f7150e2446d09e53a9a4fdc20747f5091f01bf38076579"
+  }
+]

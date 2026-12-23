@@ -233,13 +233,32 @@ function keyDescriptionOf(params: KeyDescriptionParams): KeyDescription {
   })
 }
 
+/** DER of `deviceLocked` TRUE followed by `verifiedBootState` verified. */
+const LOCKED_AND_VERIFIED = Buffer.from('0101ff0a0100', 'hex')
+
+function withNonDerDeviceLocked(keyDescription: Uint8Array): Uint8Array {
+  const edited = Buffer.from(keyDescription)
+  const offset = edited.indexOf(LOCKED_AND_VERIFIED)
+  if (offset === -1) {
+    throw new Error('Key description does not show a locked device with verified boot')
+  }
+  edited[offset + 2] = 0x01
+  return edited
+}
+
+function keyDescriptionExtensionOf(params: KeyDescriptionParams): Extension {
+  const der = new Uint8Array(AsnConvert.serialize(keyDescriptionOf(params)))
+  const value = params.nonDerDeviceLocked ? withNonDerDeviceLocked(der) : der
+  return new Extension({ extnID: id_ce_keyDescription, extnValue: new OctetString(value) })
+}
+
 /**
  * The chain a Keystore key's `getCertificateChain` returns, as base64 DER:
  * leaf, intermediate, root.
  */
 export function issueKeyAttestationChain(params: KeyAttestationChainParams): string[] {
   const keyDescriptionExtensions = params.keyDescription
-    ? [extensionOf(id_ce_keyDescription, keyDescriptionOf(params.keyDescription))]
+    ? [keyDescriptionExtensionOf(params.keyDescription)]
     : []
   const intermediateKeys = generateKeyPairSync('ec', { namedCurve: 'P-256' })
   const intermediateName = params.intermediate?.factoryProvisioned
@@ -249,9 +268,10 @@ export function issueKeyAttestationChain(params: KeyAttestationChainParams): str
     subject: intermediateName,
     publicKey: intermediateKeys.publicKey,
     issuer: { name: params.root.name, privateKey: params.root.privateKey },
-    isAuthority: true,
+    isAuthority: params.intermediate?.isAuthority ?? true,
     notBefore: params.intermediate?.notYetValid ? NOT_YET_VALID : undefined,
     notAfter: params.intermediate?.expired ? EXPIRED : NOT_EXPIRED,
+    serialNumber: params.intermediate?.serialNumber,
     extensions: params.intermediate?.withKeyDescription ? keyDescriptionExtensions : [],
   })
   const leafIssuerName = params.leafNamesAnotherIssuer
@@ -261,7 +281,7 @@ export function issueKeyAttestationChain(params: KeyAttestationChainParams): str
     subject: nameOf(COMMON_NAME, 'Android Keystore Key'),
     publicKey: params.publicKey,
     issuer: { name: leafIssuerName, privateKey: intermediateKeys.privateKey },
-    isAuthority: false,
+    isAuthority: params.leafIsAuthority ?? false,
     notAfter: params.leafExpired ? EXPIRED : NOT_EXPIRED,
     extensions: keyDescriptionExtensions,
   })

@@ -1,5 +1,15 @@
 import { ASSERTION_BUCKET_SECONDS, assertionBucket, concatBytes } from '@peage/protocol'
-import { IOS_27_AUTHENTICATOR_EXTENSIONS, flipLastByte, signAppAttestRequest } from '@peage/tests'
+import {
+  IOS_27_AUTHENTICATOR_EXTENSIONS,
+  flipLastByte,
+  signAppAttestRequest,
+  encodeCborMap,
+  encodeCborMapOfEncodedEntries,
+  encodeIndefiniteByteString,
+  encodeLongFormTextString,
+  IOS_27_ASSERTION,
+  IOS_27_DEVICE,
+} from '@peage/tests'
 import { Tag, decode, encode } from 'cbor2'
 import { generateKeyPairSync } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -8,13 +18,6 @@ import type { AssertionInput } from '../../types.ts'
 
 import { assertValidAssertionEnvelope } from '../asserters.ts'
 import { verifyAppAttestAssertion } from '../verifyAppAttestAssertion.ts'
-import {
-  encodeCborMap,
-  encodeCborMapOfEncodedEntries,
-  encodeIndefiniteByteString,
-  encodeLongFormTextString,
-} from './cbor.ts'
-import { IOS_27_ASSERTION, IOS_27_DEVICE } from './deviceFixtures.ts'
 
 const APP_ID = 'ABCDE12345.dev.peage.specs'
 const FROZEN_TIME = new Date('2026-05-01T12:00:00Z')

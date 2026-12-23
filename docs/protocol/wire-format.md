@@ -100,8 +100,8 @@ Content-Type: application/json
 ```
 
 The challenge is 32 random bytes in base64url. The server remembers it
-together with the platform it was issued for, and accepts it once, within
-5 minutes.
+together with the platform it was issued for, and accepts it once, less
+than 5 minutes after issuing it.
 
 The server answers `400` when the body isn't valid JSON, when `platform` is
 missing or unknown, or when the server doesn't enable that platform.
@@ -275,7 +275,9 @@ The server checks that:
 - in the software-enforced list, `attestationApplicationId` (tag 709)
   names the server's configured package
 
-The server ignores the other tags.
+The server ignores the other tags. A true `deviceLocked` should be encoded
+as `0xff`, as DER requires, but any byte other than zero counts as true:
+Google's own parser tolerates it.
 
 **3. The keyId.** It must be the hash of the leaf's public key.
 
@@ -332,8 +334,12 @@ After a successful registration the server stores one record per key:
 | `publicKey`                           | The key's public half, taken from the leaf certificate, as base64 SPKI DER. |
 | `environment`                         | `"development"` or `"production"`.                                          |
 | `attestedAt`                          | When the registration was accepted, in Unix milliseconds.                   |
-| `expiresAt`                           | When the key stops being accepted. Absent if keys never expire.             |
-| `attestationCertificateSerialNumbers` | Android only. The serial numbers of the chain, for later revocation checks. |
+| `expiresAt`                           | The first moment the key is refused. Absent if keys never expire.           |
+| `attestationCertificateSerialNumbers` | Android only. The chain's serial numbers, for later revocation checks.      |
+
+The serial numbers go from the leaf to the root, spelled as in Google's
+revocation list: lowercase hex without leading zeros. The last one is that
+of the server's own copy of the root, not of the copy the device sent.
 
 `environment` is `"development"` when the key was accepted under a
 development setting: an Xcode build on iOS, a build Play doesn't recognize
@@ -645,6 +651,10 @@ A server that also handles registrations needs, in addition:
   and Google's attestation roots, from
   `https://android.googleapis.com/attestation/root`
 
+The repository has
+[test vectors](https://github.com/peage-dev/peage/tree/main/tests/conformance/vectors):
+requests, valid and not, with the answer a server must give to each.
+
 ## Notes on the reference implementation
 
 The rest of this page describes choices made by the TypeScript packages.
@@ -686,6 +696,10 @@ or a target that contains `#`, Express goes through Node's `url.parse`,
 which drops the fragment and turns `\` into `/`. A request signed for
 `/files\secret#` is routed to `/files/:name`. Keep this in mind for routes
 whose paths can contain such characters.
+
+Since Node 26, `url.parse` also refuses a full URL with a port that isn't a
+number. Express then answers `404` before Péage sees the request, instead
+of the `400` described in [The path](#the-path).
 
 ### The revocation list
 

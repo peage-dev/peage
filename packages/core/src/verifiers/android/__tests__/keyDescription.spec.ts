@@ -1,4 +1,5 @@
 import { fromBase64 } from '@peage/protocol'
+import { PIXEL_3A_KEY_ATTESTATION, PIXEL_9A_KEY_ATTESTATION } from '@peage/tests'
 import { type BaseBlock, Constructed, Integer, Sequence, fromBER } from 'asn1js'
 import { X509Certificate } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
@@ -7,7 +8,6 @@ import { getCertificateExtension } from '../../certificates.ts'
 import { ASN1_TAG_CLASS_CONTEXT } from '../../constants.ts'
 import { KEY_DESCRIPTION_OID, KEY_DESCRIPTION_TAG_ORIGIN } from '../constants.ts'
 import { parseKeyDescription } from '../keyDescription.ts'
-import { PIXEL_3A_KEY_ATTESTATION, PIXEL_9A_KEY_ATTESTATION } from './deviceFixtures.ts'
 
 function keyDescriptionOf(certificateChain: string[]): Uint8Array {
   const leaf = new X509Certificate(fromBase64(certificateChain[0] ?? ''))

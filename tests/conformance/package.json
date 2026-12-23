@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "generate:vectors": "node src/vectors/generate.ts && oxfmt vectors",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint --type-aware",
@@ -17,6 +18,7 @@
     "@peage/store-memory": "workspace:*",
     "@peage/tests": "workspace:*",
     "@types/express": "catalog:",
+    "cbor2": "catalog:",
     "express": "catalog:",
     "vitest": "catalog:"
   }

@@ -1,5 +1,5 @@
 import { fromBase64 } from '@peage/protocol'
-import { certificateWithSerialNumber } from '@peage/tests'
+import { certificateWithSerialNumber, PIXEL_3A_KEY_ATTESTATION } from '@peage/tests'
 import { X509Certificate } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -16,7 +16,6 @@ import {
   createRevocationList,
   revocationSerialOf,
 } from '../revocationList.ts'
-import { PIXEL_3A_KEY_ATTESTATION } from './deviceFixtures.ts'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 

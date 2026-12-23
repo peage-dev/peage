@@ -1,7 +1,7 @@
+import { IOS_27_DEVICE } from '@peage/tests'
 import { describe, expect, it } from 'vitest'
 
 import { assertCanonicalKeyId } from '../asserters.ts'
-import { IOS_27_DEVICE } from '../verifiers/ios/__tests__/deviceFixtures.ts'
 
 const BASE64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
 

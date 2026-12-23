@@ -28,6 +28,8 @@ export type KeyDescriptionParams = {
   /** Leaves the origin out of the hardware-enforced list. */
   hardwareOmitsOrigin?: boolean
   deviceLocked?: boolean
+  /** Encodes a true `deviceLocked` as 0x01 instead of DER's 0xff. */
+  nonDerDeviceLocked?: boolean
   verifiedBootState?: VerifiedBootState
   /** Leaves the root of trust out of the hardware-enforced list. */
   hardwareOmitsRootOfTrust?: boolean
@@ -40,10 +42,14 @@ export type KeyDescriptionParams = {
 }
 
 type IntermediateParams = {
+  /** Defaults to true. */
+  isAuthority?: boolean
   /** A serial number as its subject, as on factory-provisioned devices. */
   factoryProvisioned?: boolean
   expired?: boolean
   notYetValid?: boolean
+  /** DER INTEGER bytes; random and positive by default. */
+  serialNumber?: Uint8Array
   /** A key description above the leaf, as in a chain extended by an attacker. */
   withKeyDescription?: boolean
 }
@@ -55,6 +61,7 @@ export type KeyAttestationChainParams = {
   keyDescription: KeyDescriptionParams | null
   intermediate?: IntermediateParams
   leafExpired?: boolean
+  leafIsAuthority?: boolean
   /** The leaf is still signed by the intermediate's key. */
   leafNamesAnotherIssuer?: boolean
 }

@@ -7,6 +7,8 @@ import {
   createKeyAttestationRoot,
   expiredCopyOf,
   issueKeyAttestationChain,
+  PIXEL_3A_KEY_ATTESTATION,
+  PIXEL_9A_KEY_ATTESTATION,
 } from '@peage/tests'
 import { type X509Certificate, generateKeyPairSync } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -15,7 +17,6 @@ import { assertKeyIdMatches } from '../../asserters.ts'
 import { sha256 } from '../../bytes.ts'
 import { GOOGLE_KEY_ATTESTATION_ROOTS } from '../constants.ts'
 import { decodeCertificateChain, verifyKeyAttestation } from '../verifyKeyAttestation.ts'
-import { PIXEL_3A_KEY_ATTESTATION, PIXEL_9A_KEY_ATTESTATION } from './deviceFixtures.ts'
 
 const CHALLENGE = 'issued-challenge'
 /** `keytool -list -v` on the React Native template's debug.keystore, which built the fixtures' app. */
