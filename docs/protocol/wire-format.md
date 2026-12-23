@@ -311,7 +311,8 @@ re-signed copy.
 The list is a JSON object whose `entries` are keyed by certificate serial
 number, in lowercase hex without leading zeros. A certificate is refused
 as soon as its serial number is in there, whatever status the entry
-gives.
+gives. A certificate with a negative serial number is refused too: the
+list has no way to name it.
 
 The server decrypts the token itself, so the revocation list is the only
 thing it ever fetches from the outside, and iOS registrations need no

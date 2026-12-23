@@ -203,12 +203,6 @@ describe('createGoogleRevocationList', () => {
     await expect(load()).rejects.toThrow(/revocation list is unavailable/)
   })
 
-  it('accepts a negative serial, spelled the way revocationSerialOf spells it', async () => {
-    const load = createGoogleRevocationList(async () => listing(['abc', '-7fff']))
-    const serial = revocationSerialOf(certificateWithSerialNumber(Uint8Array.of(0x80, 0x01)))
-    expect((await load()).has(serial)).toBe(true)
-  })
-
   it('rejects an error response even when its body reads as a list', async () => {
     const load = createGoogleRevocationList(
       async () => new Response('{"entries":{}}', { status: 503 }),
@@ -298,6 +292,7 @@ describe('createGoogleRevocationList', () => {
     ['no entries', { revoked: [] }],
     ['entries as an empty array', { entries: [] }],
     ['a serial number with a leading zero', { entries: { '0abc': { status: 'REVOKED' } } }],
+    ['a negative serial number', { entries: { '-7fff': { status: 'REVOKED' } } }],
     ['an uppercase serial number', { entries: { ABC: { status: 'REVOKED' } } }],
   ])('rejects a list with %s', async (_shape, body) => {
     const load = createGoogleRevocationList(async () => Response.json(body))
@@ -314,10 +309,9 @@ describe('revocationSerialOf', () => {
     expect(revocationSerialOf(intermediate)).toBe('38826676065899685f6')
   })
 
-  it('keeps the sign of a negative serial, as Java does', () => {
+  it('rejects a negative serial', () => {
     const certificate = certificateWithSerialNumber(Uint8Array.of(0x80, 0x01))
-    expect(certificate.serialNumber).toBe('-7FFF')
-    expect(revocationSerialOf(certificate)).toBe('-7fff')
+    expect(() => revocationSerialOf(certificate)).toThrow(/negative serial number/)
   })
 })
 

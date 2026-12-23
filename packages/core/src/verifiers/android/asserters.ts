@@ -32,6 +32,12 @@ export function assertRootOnlyLast(chain: X509Certificate[], trustedRoot: X509Ce
   }
 }
 
+export function assertSerialNumberPositive(serialNumber: string): void {
+  if (serialNumber.startsWith('-')) {
+    throw new Error('Key attestation certificate has a negative serial number')
+  }
+}
+
 export function assertValidRevocationList(value: unknown): asserts value is RevocationListResponse {
   if (!isRecord(value) || !isRecord(value.entries)) {
     throw new Error('Key attestation revocation list has no entries')

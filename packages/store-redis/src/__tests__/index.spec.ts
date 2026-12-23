@@ -65,7 +65,7 @@ const record: AttestedKeyRecord = {
   environment: 'production',
   publicKey: newPublicKey(),
   attestedAt: 1,
-  attestationCertificateSerialNumbers: ['1', '-7fff', '0', 'f0e1d2c3b4a5968778695a4b3c2d1e0f'],
+  attestationCertificateSerialNumbers: ['1', '7fff', '0', 'f0e1d2c3b4a5968778695a4b3c2d1e0f'],
 }
 
 const appAttestRecord: AttestedKeyRecord = {
@@ -187,7 +187,7 @@ describe.each([
       expect.stringMatching(/^[A-Za-z0-9+/]{44}$/),
       1,
       null,
-      ['AQ', '-f/8', 'AA', '8OHSw7Sllod4aVpLPC0eDw'],
+      ['AQ', 'f/8', 'AA', '8OHSw7Sllod4aVpLPC0eDw'],
     ])
   })
 

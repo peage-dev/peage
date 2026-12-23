@@ -12,19 +12,15 @@ function withoutPadding(base64: string): string {
   return base64.replace(/=+$/, '')
 }
 
-/** Revocation-list hex, e.g. `-7fff`, as a sign and the unpadded base64 of its bytes. */
+/** Revocation-list hex, e.g. `7fff`, as the unpadded base64 of its bytes. */
 function encodeSerialNumber(serialNumber: string): string {
-  const isNegative = serialNumber.startsWith('-')
-  const magnitude = isNegative ? serialNumber.slice(1) : serialNumber
-  const bytes = Buffer.from(magnitude.length % 2 === 0 ? magnitude : `0${magnitude}`, 'hex')
-  return `${isNegative ? '-' : ''}${withoutPadding(toBase64(bytes))}`
+  const evenLengthHex = serialNumber.length % 2 === 0 ? serialNumber : `0${serialNumber}`
+  return withoutPadding(toBase64(Buffer.from(evenLengthHex, 'hex')))
 }
 
 function decodeSerialNumber(encoded: string): string {
-  const isNegative = encoded.startsWith('-')
-  const bytes = fromBase64(isNegative ? encoded.slice(1) : encoded)
-  const magnitude = BigInt(`0x${Buffer.from(bytes).toString('hex')}`).toString(16)
-  return isNegative ? `-${magnitude}` : magnitude
+  const hex = Buffer.from(fromBase64(encoded)).toString('hex')
+  return BigInt(`0x${hex}`).toString(16)
 }
 
 function withoutTrailingNulls(values: unknown[]): unknown[] {

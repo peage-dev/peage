@@ -3,7 +3,7 @@ import type { X509Certificate } from 'node:crypto'
 import type { LoadRevokedSerialNumbers } from '../../types.ts'
 import type { RevocationList } from './types.ts'
 
-import { assertValidRevocationList } from './asserters.ts'
+import { assertSerialNumberPositive, assertValidRevocationList } from './asserters.ts'
 import {
   GOOGLE_REVOCATION_LIST_URL,
   REVOCATION_LIST_LONGEST_REFRESH_MS,
@@ -125,12 +125,10 @@ export function createGoogleRevocationList(
   }
 }
 
-/** Google's spelling, Java's `BigInteger.toString(16)`; Node writes negative serials as `-7FFF`. */
+/** Google's spelling: lowercase hex without leading zeros. */
 export function revocationSerialOf(certificate: X509Certificate): string {
-  const { serialNumber } = certificate
-  const isNegative = serialNumber.startsWith('-')
-  const magnitude = BigInt(`0x${isNegative ? serialNumber.slice(1) : serialNumber}`).toString(16)
-  return isNegative ? `-${magnitude}` : magnitude
+  assertSerialNumberPositive(certificate.serialNumber)
+  return BigInt(`0x${certificate.serialNumber}`).toString(16)
 }
 
 export function createRevocationList(load: LoadRevokedSerialNumbers): RevocationList {

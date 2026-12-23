@@ -70,8 +70,8 @@ uR2zh/80lQyu9vAFCj6E4AXc+osmRg==
 ]
 
 export const GOOGLE_REVOCATION_LIST_URL = 'https://android.googleapis.com/attestation/status'
-/** Lowercase hex without leading zeros, as Google lists serials; `-` marks a negative one. */
-export const REVOCATION_SERIAL_NUMBER_PATTERN: RegExp = /^-?[a-f1-9][a-f0-9]*$/
+/** Lowercase hex without leading zeros, as Google lists serials. */
+export const REVOCATION_SERIAL_NUMBER_PATTERN: RegExp = /^[a-f1-9][a-f0-9]*$/
 export const REVOCATION_LIST_REFRESH_MS: number = 60 * 60 * 1000
 export const REVOCATION_LIST_MAX_STALE_MS: number = 24 * 60 * 60 * 1000
 export const REVOCATION_LIST_RETRY_MS: number = 5 * 60 * 1000
