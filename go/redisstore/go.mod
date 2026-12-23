@@ -3,7 +3,7 @@ module github.com/peage-dev/peage/go/redisstore
 go 1.26.0
 
 require (
-	github.com/peage-dev/peage/go v0.1.0
+	github.com/peage-dev/peage/go v0.4.4
 	github.com/redis/go-redis/v9 v9.24.1
 )
 

@@ -1,5 +1,14 @@
 # @peage/core
 
+## 0.4.4
+
+### Patch Changes
+
+- c6680a9: An Android registration whose certificate chain has a negative serial number is now refused with `ATTESTATION_INVALID`. Google's revocation list has no way to name such a certificate, and no known device sends one. A revocation list with a negative serial number is now malformed, and the Redis key record format no longer has a sign.
+- b7f4a59: Android phones whose factory attestation certificate isn't marked as a CA, such as the Pixel 2 and the Sony Xperia 10 III, can now register. They were refused with `ATTESTATION_INVALID`.
+- Updated dependencies
+  - @peage/protocol@0.4.4
+
 ## 0.4.3
 
 ### Patch Changes

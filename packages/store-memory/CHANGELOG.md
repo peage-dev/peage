@@ -1,5 +1,13 @@
 # @peage/store-memory
 
+## 0.4.4
+
+### Patch Changes
+
+- Updated dependencies [c6680a9]
+- Updated dependencies [b7f4a59]
+  - @peage/core@0.4.4
+
 ## 0.4.3
 
 ### Patch Changes

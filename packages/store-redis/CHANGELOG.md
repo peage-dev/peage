@@ -1,5 +1,15 @@
 # @peage/store-redis
 
+## 0.4.4
+
+### Patch Changes
+
+- c6680a9: An Android registration whose certificate chain has a negative serial number is now refused with `ATTESTATION_INVALID`. Google's revocation list has no way to name such a certificate, and no known device sends one. A revocation list with a negative serial number is now malformed, and the Redis key record format no longer has a sign.
+- Updated dependencies [c6680a9]
+- Updated dependencies [b7f4a59]
+  - @peage/core@0.4.4
+  - @peage/protocol@0.4.4
+
 ## 0.4.3
 
 ### Patch Changes

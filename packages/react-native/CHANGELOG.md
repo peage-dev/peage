@@ -1,5 +1,12 @@
 # @peage/react-native
 
+## 0.4.4
+
+### Patch Changes
+
+- Updated dependencies
+  - @peage/protocol@0.4.4
+
 ## 0.4.3
 
 ### Patch Changes
