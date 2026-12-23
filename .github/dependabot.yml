@@ -10,6 +10,13 @@ updates:
       github-actions:
         patterns: ['*']
 
+  - package-ecosystem: gomod
+    directory: /go/redisstore
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 14
+
   - package-ecosystem: npm
     directory: /
     schedule:

@@ -1,0 +1,201 @@
+{
+  "challenges": [
+    {
+      "description": "challenge for app-attest",
+      "redisKey": "peage:challenge:app-attest:YXBwLWF0dGVzdGFwcC1hdHRlc3RhcHAtYXR0ZXN0YXA",
+      "redisValue": "{\"value\":\"YXBwLWF0dGVzdGFwcC1hdHRlc3RhcHAtYXR0ZXN0YXA\",\"platform\":\"app-attest\",\"expiresAt\":4102444800123}",
+      "challenge": {
+        "value": "YXBwLWF0dGVzdGFwcC1hdHRlc3RhcHAtYXR0ZXN0YXA",
+        "platform": "app-attest",
+        "expiresAt": 4102444800123
+      }
+    },
+    {
+      "description": "challenge for play-integrity",
+      "redisKey": "peage:challenge:play-integrity:cGxheS1pbnRlZ3JpdHlwbGF5LWludGVncml0eXBsYXk",
+      "redisValue": "{\"value\":\"cGxheS1pbnRlZ3JpdHlwbGF5LWludGVncml0eXBsYXk\",\"platform\":\"play-integrity\",\"expiresAt\":4102444800123}",
+      "challenge": {
+        "value": "cGxheS1pbnRlZ3JpdHlwbGF5LWludGVncml0eXBsYXk",
+        "platform": "play-integrity",
+        "expiresAt": 4102444800123
+      }
+    }
+  ],
+  "keys": [
+    {
+      "description": "App Attest key that expires",
+      "redisKey": "peage:key:YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE=",
+      "redisValue": "[1,0,\"ABCDE12345.com.example.app\",0,\"Ap3VOzOjAFHCGpdpIFRu7u2/S/cpn6/FBGaTsbPfJacs\",1798000000456,4102444800123]",
+      "key": {
+        "keyId": "YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE=",
+        "platform": "app-attest",
+        "appId": "ABCDE12345.com.example.app",
+        "environment": "production",
+        "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEndU7M6MAUcIal2kgVG7u7b9L9ymfr8UEZpOxs98lpyyQLd6ldog1nH0wV9MC84nvkYPN8WZehso0FKRFK1K85A==",
+        "attestedAt": 1798000000456,
+        "expiresAt": 4102444800123
+      }
+    },
+    {
+      "description": "App Attest key that never expires",
+      "redisKey": "peage:key:YmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmI=",
+      "redisValue": "[1,0,\"ABCDE12345.com.example.app\",1,\"ArYmJASjgp9VY+3L2m2lv+KX2Jtz5pLtCfZmAMD6MWBn\",1798000000456]",
+      "key": {
+        "keyId": "YmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmI=",
+        "platform": "app-attest",
+        "appId": "ABCDE12345.com.example.app",
+        "environment": "development",
+        "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEtiYkBKOCn1Vj7cvabaW/4pfYm3Pmku0J9mYAwPoxYGc8Ntu+K6I1h20xgM5kEqdtDYQJU24J24tOqWl+Zyfq/g==",
+        "attestedAt": 1798000000456
+      }
+    },
+    {
+      "description": "Play Integrity key that expires",
+      "redisKey": "peage:key:Y2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2M=",
+      "redisValue": "[1,1,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,[\"AQ\",\"f/8\",\"AA\",\"8OHSw7Sllod4aVpLPC0eDw\"]]",
+      "key": {
+        "keyId": "Y2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2M=",
+        "platform": "play-integrity",
+        "appId": "com.example.app",
+        "environment": "production",
+        "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEk37VAVla4SXZrDgEDccJW9vJD0R6TJtwFYpeYffE6Li0D2pJ45QjQRfBp9YKLbkdYlBCiK0KvKxSFGLFKLZeKw==",
+        "attestedAt": 1798000000456,
+        "expiresAt": 4102444800123,
+        "attestationCertificateSerialNumbers": [
+          "1",
+          "7fff",
+          "0",
+          "f0e1d2c3b4a5968778695a4b3c2d1e0f"
+        ]
+      }
+    },
+    {
+      "description": "Play Integrity key that never expires",
+      "redisKey": "peage:key:ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQ=",
+      "redisValue": "[1,1,\"com.example.app\",1,\"Avp/Uz+E80TRW+gnDiWAp11eqW196imunrR4q1duWOZw\",1798000000456,null,[\"Crw\"]]",
+      "key": {
+        "keyId": "ZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGRkZGQ=",
+        "platform": "play-integrity",
+        "appId": "com.example.app",
+        "environment": "development",
+        "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+n9TP4TzRNFb6CcOJYCnXV6pbX3qKa6etHirV25Y5nCJGuCIWuFvjIIJ6MiMDb4gMWdXz26GtR6siNkBrkk90g==",
+        "attestedAt": 1798000000456,
+        "attestationCertificateSerialNumbers": ["abc"]
+      }
+    },
+    {
+      "description": "App ID with characters some JSON encoders escape",
+      "redisKey": "peage:key:ZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWU=",
+      "redisValue": "[1,0,\"ABCDE12345.a&b<c>é\",0,\"Au00tiSe8a5u5oOi3igSMpxCvdbCnb/sCCqqAiLMGmnh\",1798000000456,4102444800123]",
+      "key": {
+        "keyId": "ZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWU=",
+        "platform": "app-attest",
+        "appId": "ABCDE12345.a&b<c>é",
+        "environment": "production",
+        "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7TS2JJ7xrm7mg6LeKBIynEK91sKdv+wIKqoCIswaaeGO9OuncGg3e8wptQld9Tevjkrkb3JZ2ioynVv/KU0I1A==",
+        "attestedAt": 1798000000456,
+        "expiresAt": 4102444800123
+      }
+    }
+  ],
+  "unreadableChallenges": [
+    {
+      "description": "not JSON",
+      "redisValue": "{not json"
+    },
+    {
+      "description": "null",
+      "redisValue": "null"
+    },
+    {
+      "description": "a list",
+      "redisValue": "[]"
+    },
+    {
+      "description": "a value that is not a string",
+      "redisValue": "{\"value\":null,\"platform\":\"app-attest\",\"expiresAt\":4102444800123}"
+    },
+    {
+      "description": "an unknown platform",
+      "redisValue": "{\"value\":\"YXBwLWF0dGVzdGFwcC1hdHRlc3RhcHAtYXR0ZXN0YXA\",\"platform\":\"web\",\"expiresAt\":4102444800123}"
+    },
+    {
+      "description": "expiresAt that is not a number",
+      "redisValue": "{\"value\":\"YXBwLWF0dGVzdGFwcC1hdHRlc3RhcHAtYXR0ZXN0YXA\",\"platform\":\"app-attest\",\"expiresAt\":null}"
+    },
+    {
+      "description": "a name in another letter case",
+      "redisValue": "{\"Value\":\"YXBwLWF0dGVzdGFwcC1hdHRlc3RhcHAtYXR0ZXN0YXA\",\"platform\":\"app-attest\",\"expiresAt\":4102444800123}"
+    }
+  ],
+  "unreadableKeys": [
+    {
+      "description": "not JSON",
+      "redisValue": "{not json"
+    },
+    {
+      "description": "null",
+      "redisValue": "null"
+    },
+    {
+      "description": "an object",
+      "redisValue": "{}"
+    },
+    {
+      "description": "another format version",
+      "redisValue": "[2,1,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,[\"AQ\",\"f/8\",\"AA\",\"8OHSw7Sllod4aVpLPC0eDw\"]]"
+    },
+    {
+      "description": "an unknown platform",
+      "redisValue": "[1,2,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,[\"AQ\",\"f/8\",\"AA\",\"8OHSw7Sllod4aVpLPC0eDw\"]]"
+    },
+    {
+      "description": "a fractional platform",
+      "redisValue": "[1,0.5,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,[\"AQ\",\"f/8\",\"AA\",\"8OHSw7Sllod4aVpLPC0eDw\"]]"
+    },
+    {
+      "description": "an App ID that is not a string",
+      "redisValue": "[1,1,null,0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,[\"AQ\",\"f/8\",\"AA\",\"8OHSw7Sllod4aVpLPC0eDw\"]]"
+    },
+    {
+      "description": "an unknown environment",
+      "redisValue": "[1,1,\"com.example.app\",2,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,[\"AQ\",\"f/8\",\"AA\",\"8OHSw7Sllod4aVpLPC0eDw\"]]"
+    },
+    {
+      "description": "a public key that is not a point",
+      "redisValue": "[1,1,\"com.example.app\",0,\"AAAA\",1798000000456,4102444800123,[\"AQ\",\"f/8\",\"AA\",\"8OHSw7Sllod4aVpLPC0eDw\"]]"
+    },
+    {
+      "description": "attestedAt that is not a number",
+      "redisValue": "[1,1,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",null,4102444800123,[\"AQ\",\"f/8\",\"AA\",\"8OHSw7Sllod4aVpLPC0eDw\"]]"
+    },
+    {
+      "description": "expiresAt that is not a number",
+      "redisValue": "[1,1,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,\"soon\",[\"AQ\",\"f/8\",\"AA\",\"8OHSw7Sllod4aVpLPC0eDw\"]]"
+    },
+    {
+      "description": "serial numbers that are not a list",
+      "redisValue": "[1,1,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,\"AQ\"]"
+    },
+    {
+      "description": "a serial number that is not a string",
+      "redisValue": "[1,1,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,[\"AQ\",null]]"
+    },
+    {
+      "description": "a serial number that is not base64",
+      "redisValue": "[1,1,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,[\"%%\"]]"
+    },
+    {
+      "description": "an empty serial number",
+      "redisValue": "[1,1,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,[\"\"]]"
+    },
+    {
+      "description": "too few fields",
+      "redisValue": "[1,1,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\"]"
+    },
+    {
+      "description": "too many fields",
+      "redisValue": "[1,1,\"com.example.app\",0,\"A5N+1QFZWuEl2aw4BA3HCVvbyQ9EekybcBWKXmH3xOi4\",1798000000456,4102444800123,[\"AQ\",\"f/8\",\"AA\",\"8OHSw7Sllod4aVpLPC0eDw\"],1]"
+    }
+  ]
+}

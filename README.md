@@ -7,7 +7,8 @@
 
 TypeScript libraries that check requests to your API come from your iOS or
 Android app, using Apple's App Attest and Google's Play Integrity. A React
-Native client signs the requests and an Express middleware verifies them.
+Native client signs the requests and an Express middleware verifies them. There
+is also a [server for Go](#go-server).
 
 > **0.x.** APIs may change between minor versions.
 
@@ -65,6 +66,37 @@ The first time the app calls `fetch`, the client registers the device's key
 through two endpoints, `/peage/challenge` and `/peage/solve`, which
 `peage.router` serves. If you mount `peage.challenge` and `peage.solve`
 somewhere else, point the client to them with `challengePath` and `solvePath`.
+
+## Go server
+
+`github.com/peage-dev/peage/go` is the same server for `net/http`, with no
+dependencies. It needs Go 1.26 or later.
+
+```go
+import peage "github.com/peage-dev/peage/go"
+
+server, err := peage.New(peage.Config{
+	AppAttest: &peage.AppAttestConfig{AppID: "ABCDE12345.com.example.app"},
+	PlayIntegrity: &peage.PlayIntegrityConfig{
+		PackageName:     "com.example.app",
+		DecryptionKey:   "<base64 key from Play Console>",
+		VerificationKey: "<base64 key from Play Console>",
+	},
+	Store: peage.NewMemoryStore(), // redisstore.New(client) in production
+})
+if err != nil {
+	log.Fatal(err)
+}
+
+mux := http.NewServeMux()
+mux.Handle("/peage/", server.RegistrationHandler())
+mux.Handle("GET /api/hello", server.Protect(helloHandler))
+```
+
+In production, use the Redis store, a separate module,
+`github.com/peage-dev/peage/go/redisstore`. It shares its records with
+`@peage/store-redis`: Node.js and Go servers can use the same Redis. For another
+database, implement `peage.Store`.
 
 ## Key expiry
 

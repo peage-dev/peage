@@ -56,17 +56,74 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
 
+  go:
+    name: Test (${{ matrix.go }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        go: [go1.26.12, go1.27.5]
+    env:
+      # The runner's own Go downloads this version and checks its hash.
+      GOTOOLCHAIN: ${{ matrix.go }}
+    defaults:
+      run:
+        working-directory: go
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: go vet ./...
+      - run: go test -race ./...
+      - run: go vet ./... && go test -race ./...
+        working-directory: go/redisstore
+
+  go-lint:
+    name: Lint Go
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      GOTOOLCHAIN: go1.27.5
+      GOLANGCI_LINT_VERSION: 2.16.0
+      GOLANGCI_LINT_SHA256: 9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758
+    defaults:
+      run:
+        working-directory: go
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install golangci-lint
+        run: |
+          name="golangci-lint-$GOLANGCI_LINT_VERSION-linux-amd64"
+          curl -sSfL -o "$RUNNER_TEMP/lint.tar.gz" \
+            "https://github.com/golangci/golangci-lint/releases/download/v$GOLANGCI_LINT_VERSION/$name.tar.gz"
+          echo "$GOLANGCI_LINT_SHA256  $RUNNER_TEMP/lint.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/lint.tar.gz" -C "$RUNNER_TEMP" --strip-components=1 "$name/golangci-lint"
+      - run: |
+          "$RUNNER_TEMP/golangci-lint" run ./...
+          go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - run: |
+          "$RUNNER_TEMP/golangci-lint" run ./...
+          go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+        working-directory: go/redisstore
+
   tests:
     name: Tests
-    needs: test
+    needs: [test, go, go-lint]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
     steps:
-      - run: test "$RESULT" = success
+      - run: test "$RESULTS" = "success success success"
         env:
-          RESULT: ${{ needs.test.result }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
 
   workflows:
     name: Audit workflows

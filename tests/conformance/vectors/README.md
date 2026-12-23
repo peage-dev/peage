@@ -3,7 +3,8 @@
 Requests and the answers a Péage server must give them, for checking a server
 written in any language against the
 [wire format](../../../docs/protocol/wire-format.md). The TypeScript server
-runs them in `src/__tests__/vectors.spec.ts`.
+runs them in `src/__tests__/vectors.spec.ts`, and the Go server in
+`go/vectors_test.go`.
 
 ## `canonical-requests.json`
 
@@ -71,7 +72,21 @@ A server needs its own tests for:
   can sign a proof where just one of them is wrong; every App Attest vector
   derives from one real device.
 
+## `android-chains`
+
+Certificate chains of real phones whose attestation certificate isn't a CA: a
+server must accept them up to the challenge, which is unknown. They come from
+[Google's verifier](https://github.com/android/keyattestation/tree/main/testdata),
+under the [Apache License 2.0](android-chains/LICENSE).
+
+## `redis-records.json`
+
+Challenges and keys with the exact Redis key and value they are stored under, and
+values a store must treat as missing. `@peage/store-redis` and the Go
+`redisstore` both check them, so they can share one Redis. Changing a value means
+changing the format.
+
 ## Regenerating
 
 `pnpm generate:vectors`, from `tests/conformance`. It creates new keys each time,
-so most of the content changes.
+so most of the content changes. `redis-records.json` isn't regenerated.
