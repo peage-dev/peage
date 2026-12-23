@@ -16,7 +16,7 @@ catalogMode: prefer
 catalog:
   # Runtime dependencies of published packages take ranges, so apps can share
   # one copy and get fixes without waiting for a Péage release.
-  asn1js: ^3.1.0
+  asn1js: ^4.1.0
   cbor2: ^2.4.2
   '@types/node': ^24.19.3
   typescript: 7.0.2
