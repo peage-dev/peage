@@ -15,6 +15,9 @@ your LAN:
 ipconfig getifaddr en0     # your laptop's LAN IP
 ```
 
+To test the Go server instead, run `go run .` in `examples/go` wherever these
+steps say `pnpm start`. It takes the same environment variables.
+
 The `DEFAULT_BASE_URL` in `App.tsx` is a placeholder LAN address that almost
 certainly isn't yours. Set it to `http://<LAN_IP>:3000`, or override it at
 runtime: type it in the on-screen input field and submit.
