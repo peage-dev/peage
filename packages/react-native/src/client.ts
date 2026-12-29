@@ -21,6 +21,7 @@ import { callNative, nativeErrorCode, sha256 } from './native.ts'
 import { createRegistration } from './registration.ts'
 import { normalizeBaseUrl, serverLocationOf, serverUrlOf } from './requestTarget.ts'
 import { requestToSend } from './requestToSend.ts'
+import { createServerClock } from './serverClock.ts'
 
 const DEFAULT_MAX_REGISTRATION_ATTEMPTS = 3
 
@@ -38,10 +39,6 @@ function isStaleKeyIdCode(code: unknown): boolean {
   return code === 'E_INVALID_INPUT' || code === 'E_UNKNOWN_SYSTEM_FAILURE'
 }
 
-function isUnknownKeyResponse(response: Response): boolean {
-  return authenticateErrorOf(response) === 'unknown_key'
-}
-
 function encodeBody(body: string | Uint8Array | undefined): Uint8Array {
   if (body === undefined) {
     return new Uint8Array()
@@ -53,9 +50,10 @@ async function signWithKey(
   native: NativeAttest,
   keyId: string,
   request: RequestToSend,
+  unixSeconds: () => number,
 ): Promise<SignedRequestHeaders> {
   const bodyDigest = await sha256(native, encodeBody(request.body))
-  const bucket = assertionBucket(Math.floor(Date.now() / 1000))
+  const bucket = assertionBucket(unixSeconds())
   const clientDataHash = await sha256(
     native,
     canonicalRequestBytes({ bucket, method: request.method, path: request.path, bodyDigest }),
@@ -83,6 +81,7 @@ export function createPeageClientWithNative(
   const maxRegistrationAttempts =
     options.maxRegistrationAttempts ?? DEFAULT_MAX_REGISTRATION_ATTEMPTS
   const { debugToken } = options
+  const serverClock = createServerClock()
 
   const { register, forgetKey, clearKey, wasRegisteredSinceLaunch } = createRegistration({
     native,
@@ -107,13 +106,13 @@ export function createPeageClientWithNative(
   async function sign(request: RequestToSend): Promise<SignedRequestHeaders> {
     const keyId = await register()
     try {
-      return await signWithKey(native, keyId, request)
+      return await signWithKey(native, keyId, request, serverClock.unixSeconds)
     } catch (error) {
       if (!isLostKey(error, keyId)) {
         throw error
       }
       await forgetKey(keyId)
-      return signWithKey(native, await register(), request)
+      return signWithKey(native, await register(), request, serverClock.unixSeconds)
     }
   }
 
@@ -157,11 +156,18 @@ export function createPeageClientWithNative(
 
   async function signedFetch(request: RequestToSend): Promise<Response> {
     const first = await sendSigned(request)
-    if (!isUnknownKeyResponse(first.response)) {
+    const refusal = authenticateErrorOf(first.response)
+    if (refusal !== 'unknown_key' && refusal !== 'invalid_signature') {
       return first.response
     }
-    await forgetKey(first.keyId)
+    serverClock.synchronize(first.response)
+    if (refusal === 'unknown_key') {
+      await forgetKey(first.keyId)
+    }
     const retry = await sendSigned(request)
+    if (authenticateErrorOf(retry.response) === 'invalid_signature') {
+      serverClock.reset()
+    }
     return retry.response
   }
 

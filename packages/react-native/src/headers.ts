@@ -30,3 +30,9 @@ export function authenticateErrorOf(response: Response): string | undefined {
   }
   return parseAuthenticateError(response.headers.get('WWW-Authenticate'))
 }
+
+/** The response's `Date`, in Unix milliseconds. */
+export function serverTimeOf(response: Response): number | undefined {
+  const serverTime = Date.parse(response.headers.get('Date') ?? '')
+  return Number.isNaN(serverTime) ? undefined : serverTime
+}

@@ -21,6 +21,11 @@ function makeServer() {
     store,
   })
   const app = express()
+  // Node's own Date header ignores fake timers.
+  app.use((_req, res, next) => {
+    res.setHeader('Date', new Date().toUTCString())
+    next()
+  })
   app.get('/api/hello', peage.protect, (_req, res) => {
     res.json({ ok: true })
   })
@@ -41,6 +46,7 @@ type BeforeSending = (init: RequestInit) => RequestInit
 async function startClientAndServer(
   extensions: Uint8Array | undefined,
   beforeSending: BeforeSending = (init) => init,
+  afterReceiving: () => void = () => {},
 ) {
   const { native, publicKeyFor } = createNodeAppAttest({ appId: APP_ID, extensions })
   const { app, store } = makeServer()
@@ -65,14 +71,33 @@ async function startClientAndServer(
   const client = createPeageClientWithNative({
     platform: PLATFORM_APP_ATTEST,
     baseUrl,
-    fetch: (input, init = {}) => {
+    fetch: async (input, init = {}) => {
       sentHeaders.push(new Headers(init.headers))
-      return fetch(input, beforeSending(init))
+      const response = await fetch(input, beforeSending(init))
+      afterReceiving()
+      return response
     },
     native,
   })
 
-  return { client, keyId, sentHeaders }
+  return { client, keyId, sentHeaders, store }
+}
+
+/** The server runs at `FROZEN_TIME`, the phone `phoneOffsetMs` away from it. */
+async function startWithPhoneClockOff(extensions: Uint8Array | undefined, phoneOffsetMs: number) {
+  function setPhoneTime() {
+    vi.setSystemTime(new Date(FROZEN_TIME.getTime() + phoneOffsetMs))
+  }
+  const started = await startClientAndServer(
+    extensions,
+    (init) => {
+      vi.setSystemTime(FROZEN_TIME)
+      return init
+    },
+    setPhoneTime,
+  )
+  setPhoneTime()
+  return started
 }
 
 /** React Native compresses a string body sent with `Content-Encoding: gzip`. */
@@ -171,13 +196,27 @@ describe.each([
     expect(response.status).toBe(200)
   })
 
-  it('rejects at the first bucket beyond the skew tolerance', async () => {
-    const { client } = await startClientAndServer(extensions, (init) => {
+  it('signs again when the request reaches the server beyond the skew tolerance', async () => {
+    const { client, sentHeaders } = await startClientAndServer(extensions, (init) => {
       vi.setSystemTime(new Date(FROZEN_TIME.getTime() + 60_000))
       return init
     })
     const response = await client.fetch('/api/hello')
-    expect(response.status).toBe(401)
+    expect(response.status).toBe(200)
+    expect(sentHeaders).toHaveLength(2)
+  })
+
+  it.each([
+    ['an hour behind', -3_600_000],
+    ['an hour ahead', 3_600_000],
+  ])('is refused only once when the phone clock is %s', async (_label, phoneOffsetMs) => {
+    const { client, sentHeaders } = await startWithPhoneClockOff(extensions, phoneOffsetMs)
+
+    expect((await client.fetch('/api/hello')).status).toBe(200)
+    expect(sentHeaders).toHaveLength(2)
+
+    expect((await client.fetch('/api/hello')).status).toBe(200)
+    expect(sentHeaders).toHaveLength(3)
   })
 
   it.each([

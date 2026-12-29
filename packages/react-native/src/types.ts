@@ -82,7 +82,8 @@ export type PeageClient = {
    * `signal` and `credentials`; ignores other options. Throws a `TypeError` for `cache`, a
    * body on GET or HEAD, a `Content-Encoding` other than `identity` or lowercase `gzip`,
    * `gzip` on a non-string body, and a string body whose charset isn't UTF-8.
-   * Registers when needed, and again if the server no longer knows the key.
+   * Registers when needed, and again if the server no longer knows the key. Signs and sends the
+   * request a second time, with the server's time, if the server refuses its signature.
    */
   fetch(input: string | URL | Request, init?: RequestInit): Promise<Response>
   /** The next request registers a new key. Not a logout: the server still trusts the old key. */

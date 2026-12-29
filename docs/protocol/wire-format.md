@@ -422,6 +422,13 @@ As a result, a signature made in bucket `b` is accepted while the server's
 clock is between `b - 30` and `b + 60`. When both clocks are accurate,
 that is 30 to 60 seconds after signing.
 
+A client whose clock is further off, or whose request arrives later than
+that, is refused with `invalid_signature`. The `Date` header of the
+refusal gives it the server's time, to compute the bucket from and sign
+again. `Date` is only as trustworthy as the connection: whoever can forge
+a response can obtain a signature that becomes valid at a later time, for
+the request the client was sending.
+
 Inside that window the same signature is accepted as many times as it is
 sent. Péage does not try to prevent that: its job is to keep out callers
 that have no registered device, and a repeated request reaches nothing its
@@ -627,15 +634,19 @@ WWW-Authenticate: Peage error="unknown_key"
 
 The status alone wouldn't be enough for a client. A `401` can mean that
 the key is gone and the client should register again, or that the
-signature is wrong and retrying won't help. The client has to tell the two
-apart.
+signature is wrong and the client should sign again with the server's
+time. The client has to tell the two apart.
 
-| `error`               | Meaning                                                                                                                          | What the reference client does                         |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `unknown_key`         | The server has no usable key under this keyId. It never had one, or it expired, or it was revoked, or it belongs to another app. | Registers a new key and sends the request again, once. |
-| `invalid_signature`   | The key is known, but the signature doesn't verify.                                                                              | Returns the `401` to the app and keeps its key.        |
-| `unknown_challenge`   | The challenge is unknown, already used or expired.                                                                               | Fails the registration.                                |
-| `invalid_attestation` | The proof was refused.                                                                                                           | Fails the registration.                                |
+A `401` should also carry the standard `Date` header, set from the clock
+the server verifies with. Most HTTP servers add it on their own. A proxy
+that replaces it must have its clock in sync with the server's.
+
+| `error`               | Meaning                                                                                                                          | What the reference client does                                                                         |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `unknown_key`         | The server has no usable key under this keyId. It never had one, or it expired, or it was revoked, or it belongs to another app. | Registers a new key, signs again with the time in `Date`, and sends the request again, once.           |
+| `invalid_signature`   | The key is known, but the signature doesn't verify.                                                                              | Keeps its key, signs again with the time in `Date` if there is one, and sends the request again, once. |
+| `unknown_challenge`   | The challenge is unknown, already used or expired.                                                                               | Fails the registration.                                                                                |
+| `invalid_attestation` | The proof was refused.                                                                                                           | Fails the registration.                                                                                |
 
 ## What an implementation needs
 

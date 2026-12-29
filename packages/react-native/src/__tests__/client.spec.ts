@@ -1,4 +1,6 @@
 import {
+  assertionBucket,
+  canonicalRequestBytes,
   fromBase64url,
   HTTP_HEADER_ASSERTION,
   HTTP_HEADER_DEBUG_TOKEN,
@@ -39,6 +41,25 @@ function stubNative(overrides: Partial<NativeAttest> = {}): NativeAttest {
 
 async function realSha256(data: string): Promise<string> {
   return toBase64url(createHash('sha256').update(fromBase64url(data)).digest())
+}
+
+/** Its assertion is the clientDataHash it was asked to sign. */
+function nativeExposingSignedHash(): NativeAttest {
+  return stubNative({
+    sha256: realSha256,
+    generateAssertion: async (_keyId, clientDataHash) => clientDataHash,
+  })
+}
+
+/** The clientDataHash of `GET /api/items` signed at `unixMs`. */
+function itemsHashAt(unixMs: number): string {
+  const canonicalBytes = canonicalRequestBytes({
+    bucket: assertionBucket(unixMs / 1000),
+    method: 'GET',
+    path: '/api/items',
+    bodyDigest: createHash('sha256').digest(),
+  })
+  return toBase64url(createHash('sha256').update(canonicalBytes).digest())
 }
 
 const failingFetch: typeof fetch = async () => new Response(null, { status: 503 })
@@ -105,6 +126,13 @@ function forgetfulFetch(forgottenKeyId: string, calls: Call[]): typeof fetch {
       headers: { 'WWW-Authenticate': 'Peage error="unknown_key"' },
     })
   }
+}
+
+function refusalWith(authenticate: string, headers: Record<string, string> = {}): Response {
+  return new Response(null, {
+    status: 401,
+    headers: { ...headers, 'WWW-Authenticate': authenticate },
+  })
 }
 
 function createClient(
@@ -1517,18 +1545,102 @@ describe('fetch', () => {
     ])
   })
 
-  it("doesn't retry other 401s", async () => {
-    let requests = 0
-    const fetchFromServer: typeof fetch = async () => {
-      requests += 1
-      return new Response(null, {
-        status: 401,
-        headers: { 'WWW-Authenticate': 'Peage error="invalid_signature"' },
-      })
-    }
+  it.each([
+    ['without a Péage error', 'Bearer'],
+    ['with another Péage error', 'Peage error="invalid_attestation"'],
+  ])("doesn't retry a 401 %s", async (_label, authenticate) => {
+    const fetchFromServer = vi.fn<typeof fetch>(async () => refusalWith(authenticate))
     const peage = createClient(stubNative({ getKeyId: async () => 'KEY_ID' }), fetchFromServer)
     expect((await peage.fetch('/api/items')).status).toBe(401)
-    expect(requests).toBe(1)
+    expect(fetchFromServer).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
+    ['a Date', { Date: 'Fri, 01 May 2026 12:00:00 GMT' }],
+    ['no Date', {}],
+    ['a malformed Date', { Date: 'yesterday' }],
+  ])(
+    'retries a refused signature once with the same key, given %s',
+    async (_label, responseHeaders) => {
+      const native = stubNative()
+      await native.markAttested('KEY_ID', BASE_URL)
+      const sentKeyIds: Array<string | null> = []
+      const peage = createClient(native, async (_input, init) => {
+        sentKeyIds.push(new Headers(init?.headers).get(HTTP_HEADER_KEY_ID))
+        return refusalWith('Peage error="invalid_signature"', responseHeaders)
+      })
+
+      expect((await peage.fetch('/api/items')).status).toBe(401)
+
+      expect(sentKeyIds).toStrictEqual(['KEY_ID', 'KEY_ID'])
+      expect(await native.getKeyId(BASE_URL)).toBe('KEY_ID')
+    },
+  )
+
+  describe('with a clock that differs from the server', () => {
+    const SERVER_TIME = Date.parse('2026-05-01T12:00:00Z')
+    const HOUR_MS = 3_600_000
+
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+    })
+
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it.each(['invalid_signature', 'unknown_key'])(
+      "signs with the server's time after %s, and keeps using it",
+      async (refusal) => {
+        vi.setSystemTime(SERVER_TIME + HOUR_MS)
+        const native = nativeExposingSignedHash()
+        await native.markAttested('KEY_ID', BASE_URL)
+        const signedHashes: Array<string | null> = []
+        const registering = recordingFetch([])
+        const peage = createClient(native, async (input, init) => {
+          if (!urlOf(input).endsWith('/api/items')) {
+            return registering(input, init)
+          }
+          signedHashes.push(new Headers(init?.headers).get(HTTP_HEADER_ASSERTION))
+          return signedHashes.length === 1
+            ? refusalWith(`Peage error="${refusal}"`, { Date: new Date(SERVER_TIME).toUTCString() })
+            : new Response('ok')
+        })
+
+        await peage.fetch('/api/items')
+        await peage.fetch('/api/items')
+
+        expect(signedHashes).toStrictEqual([
+          itemsHashAt(SERVER_TIME + HOUR_MS),
+          itemsHashAt(SERVER_TIME),
+          itemsHashAt(SERVER_TIME),
+        ])
+      },
+    )
+
+    it("returns to the phone's clock when the server's Date gets a second refusal", async () => {
+      vi.setSystemTime(SERVER_TIME)
+      const native = nativeExposingSignedHash()
+      await native.markAttested('KEY_ID', BASE_URL)
+      const signedHashes: Array<string | null> = []
+      const peage = createClient(native, async (_input, init) => {
+        signedHashes.push(new Headers(init?.headers).get(HTTP_HEADER_ASSERTION))
+        return signedHashes.length <= 2
+          ? refusalWith('Peage error="invalid_signature"', {
+              Date: new Date(SERVER_TIME + HOUR_MS).toUTCString(),
+            })
+          : new Response('ok')
+      })
+
+      expect((await peage.fetch('/api/items')).status).toBe(401)
+      expect((await peage.fetch('/api/items')).status).toBe(200)
+
+      expect(signedHashes).toStrictEqual([
+        itemsHashAt(SERVER_TIME),
+        itemsHashAt(SERVER_TIME + HOUR_MS),
+        itemsHashAt(SERVER_TIME),
+      ])
+    })
   })
 
   it('refuses bodies it cannot sign', async () => {
