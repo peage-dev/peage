@@ -1,5 +1,13 @@
 # @peage/store-redis
 
+## 0.4.5
+
+### Patch Changes
+
+- Updated dependencies
+  - @peage/core@0.4.5
+  - @peage/protocol@0.4.5
+
 ## 0.4.4
 
 ### Patch Changes
