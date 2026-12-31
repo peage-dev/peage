@@ -180,14 +180,14 @@ catalogs:
       specifier: 5.3.1
       version: 5.3.1
     '@peculiar/asn1-android':
-      specifier: 3.1.0
-      version: 3.1.0
+      specifier: 3.1.1
+      version: 3.1.1
     '@peculiar/asn1-schema':
-      specifier: 3.1.0
-      version: 3.1.0
+      specifier: 3.1.1
+      version: 3.1.1
     '@peculiar/asn1-x509':
-      specifier: 3.1.0
-      version: 3.1.0
+      specifier: 3.1.1
+      version: 3.1.1
     '@react-native-community/cli':
       specifier: 20.2.0
       version: 20.2.0
@@ -508,13 +508,13 @@ importers:
         version: link:../protocol
       '@peculiar/asn1-android':
         specifier: 'catalog:'
-        version: 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))
+        version: 3.1.1(@peculiar/asn1-schema@3.1.1(asn1js@4.1.0))
       '@peculiar/asn1-schema':
         specifier: 'catalog:'
-        version: 3.1.0(asn1js@4.1.0)
+        version: 3.1.1(asn1js@4.1.0)
       '@peculiar/asn1-x509':
         specifier: 'catalog:'
-        version: 3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)
+        version: 3.1.1(@peculiar/asn1-schema@3.1.1(asn1js@4.1.0))(asn1js@4.1.0)
       cbor2:
         specifier: 'catalog:'
         version: 2.4.2
@@ -1363,23 +1363,23 @@ packages:
   '@paralleldrive/cuid2@2.3.1':
     resolution: {integrity: sha512-XO7cAxhnTZl0Yggq6jOgjiOHhbgcO4NqFqwSmQpjK3b6TEE6Uj/jfSk6wzYyemh3+I0sHirKSetjQwn5cZktFw==}
 
-  '@peculiar/asn1-android@3.1.0':
-    resolution: {integrity: sha512-tNUJfPy87q6daY4I5TaOPSLTwrrZwjg8/pxUOvVkgu510wLj6Odclm5bU26CinR1ghJBVWHX1PN/BXbqoLMYpw==}
+  '@peculiar/asn1-android@3.1.1':
+    resolution: {integrity: sha512-21zTnQw2FEwdze6n/9Ned933e//3Qe7xmKTTyHn0I05bpufFh8/gBd+rTND3Y7mOs1RjwONdxXlj9a99wn3ceA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      '@peculiar/asn1-schema': ^3.1.0
+      '@peculiar/asn1-schema': ^3.1.1
 
-  '@peculiar/asn1-schema@3.1.0':
-    resolution: {integrity: sha512-YYlOD0XlKWKuSw9SwN1IiD6qQ4mFd4zOzDd+8u1yJhTdIuy30vTjjbEInoAKj+xzRfjNHluSxXnJSyzFMqrtaQ==}
+  '@peculiar/asn1-schema@3.1.1':
+    resolution: {integrity: sha512-VNGkl1UooawbnXXjz73CdQ0r33IjPibjEGMzBaY21iHx9k7QDqg8tsRFUs05iyKDtrlll+/wYlr3e54Iqs1dNA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       asn1js: ^4.0.0
 
-  '@peculiar/asn1-x509@3.1.0':
-    resolution: {integrity: sha512-GLdK/4Xrn1OKdvYVjIyq37dDFAM/g/InnPFgBFP0SUleSyrKHXPzu0ZSJcxWPjfYnukW8EirPlPwb3Ek4E0uTA==}
+  '@peculiar/asn1-x509@3.1.1':
+    resolution: {integrity: sha512-aYlvNB0598KpFqMmlW/KfAMf7dk5kDvNMoJ3WUkX7xN62v5Zb95r3fduckNqOrtcNqdhir5fbdSYuTt0Q2DuaQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      '@peculiar/asn1-schema': ^3.1.0
+      '@peculiar/asn1-schema': ^3.1.1
       asn1js: ^4.0.0
 
   '@peculiar/utils@4.1.2':
@@ -4741,18 +4741,18 @@ snapshots:
     dependencies:
       '@noble/hashes': 1.8.0
 
-  '@peculiar/asn1-android@3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))':
+  '@peculiar/asn1-android@3.1.1(@peculiar/asn1-schema@3.1.1(asn1js@4.1.0))':
     dependencies:
-      '@peculiar/asn1-schema': 3.1.0(asn1js@4.1.0)
+      '@peculiar/asn1-schema': 3.1.1(asn1js@4.1.0)
 
-  '@peculiar/asn1-schema@3.1.0(asn1js@4.1.0)':
+  '@peculiar/asn1-schema@3.1.1(asn1js@4.1.0)':
     dependencies:
       '@peculiar/utils': 4.1.2
       asn1js: 4.1.0
 
-  '@peculiar/asn1-x509@3.1.0(@peculiar/asn1-schema@3.1.0(asn1js@4.1.0))(asn1js@4.1.0)':
+  '@peculiar/asn1-x509@3.1.1(@peculiar/asn1-schema@3.1.1(asn1js@4.1.0))(asn1js@4.1.0)':
     dependencies:
-      '@peculiar/asn1-schema': 3.1.0(asn1js@4.1.0)
+      '@peculiar/asn1-schema': 3.1.1(asn1js@4.1.0)
       '@peculiar/utils': 4.1.2
       asn1js: 4.1.0
 
