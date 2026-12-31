@@ -34,7 +34,8 @@ catalog:
   react-native: ^0.88
   supertest: ^7
   '@types/supertest': ^7
-  hermes-compiler: 260318099.0.9
+  # Same version as in react-native's own dependencies.
+  hermes-compiler: 260318099.0.5
   ioredis: ^6.2.0
   redis: ^6.4.0
   tsdown: 0.23.10

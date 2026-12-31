@@ -234,8 +234,8 @@ catalogs:
       specifier: ^5
       version: 5.3.0
     hermes-compiler:
-      specifier: 260318099.0.9
-      version: 260318099.0.9
+      specifier: 260318099.0.5
+      version: 260318099.0.5
     ioredis:
       specifier: ^6.2.0
       version: 6.2.0
@@ -376,7 +376,7 @@ importers:
         version: 19.3.4
       hermes-compiler:
         specifier: 'catalog:'
-        version: 260318099.0.9
+        version: 260318099.0.5
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -2581,9 +2581,6 @@ packages:
 
   hermes-compiler@260318099.0.5:
     resolution: {integrity: sha512-4Gze+pGTGTUBRmnv6LtdOMo6ZzMMh3hEkvDiWzvuNL5LM0EO5YGhr8xh3fRjFaEqReUwEGjJGcGgEPFe9+E6Gw==}
-
-  hermes-compiler@260318099.0.9:
-    resolution: {integrity: sha512-nr70mKlNGwd88hfoo8tto9tGI6eqkFwX2Jx14q4+zfWCgbEX9wjHcGh1LnCtcg+KxDdctBfkJ8aSjuZ8Micmug==}
 
   hookable@6.1.2:
     resolution: {integrity: sha512-+abwxtiEA52GCVIsQqut3S/uKTbUwYIp4Pe/vv+6py5XiXBCqMZHg6pA6Y5qhgLSEys0/cYuPbO0z1QFj5ZCmg==}
@@ -5993,8 +5990,6 @@ snapshots:
       '@types/hast': 3.0.5
 
   hermes-compiler@260318099.0.5: {}
-
-  hermes-compiler@260318099.0.9: {}
 
   hookable@6.1.2: {}
 
