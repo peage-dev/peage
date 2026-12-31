@@ -25,8 +25,13 @@ updates:
       default-days: 14
     groups:
       asn1:
-        patterns: ['asn1js', '@peculiar/asn1-*']
+        patterns:
+          - 'asn1js'
+          - '@peculiar/asn1-android'
+          - '@peculiar/asn1-schema'
+          - '@peculiar/asn1-x509'
       minor-and-patch:
+        exclude-patterns: ['asn1js', '@peculiar/asn1-*']
         update-types: [minor, patch]
       other:
         patterns: ['*']
@@ -39,5 +44,7 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: 'react-native'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: '@react-native-community/*'
+        update-types: ['version-update:semver-major']
       - dependency-name: '@react-native/*'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
