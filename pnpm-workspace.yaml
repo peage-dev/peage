@@ -25,9 +25,9 @@ catalog:
   oxfmt: ^0.83
   vite: ^8
   vitest: ^5.1.1
-  '@peculiar/asn1-android': 3.1.0
-  '@peculiar/asn1-schema': 3.1.0
-  '@peculiar/asn1-x509': 3.1.0
+  '@peculiar/asn1-android': 3.1.1
+  '@peculiar/asn1-schema': 3.1.1
+  '@peculiar/asn1-x509': 3.1.1
   express: ^5
   '@types/express': ^5
   react: ^19.3.0
