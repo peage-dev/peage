@@ -19,9 +19,9 @@ catalog:
   asn1js: ^4.1.0
   cbor2: ^2.4.2
   '@types/node': ^24.19.5
-  typescript: 7.0.2
+  typescript: 7.1.2
   oxlint: ^1
-  oxlint-tsgolint: ^7.0
+  oxlint-tsgolint: ^7.1
   oxfmt: ^0.83
   vite: ^8
   vitest: ^5.1.1
